@@ -1,0 +1,26 @@
+/* Временные параметры композиционного каркаса. */
+.el-wf-page {
+  --el-wf-container-width: 92%;
+  --el-wf-container-max: 1440px;
+  --el-wf-canvas: #fafafa;
+  --el-wf-line: #999;
+  --el-wf-heading: #333;
+  --el-wf-placeholder: #aaa;
+  --el-wf-action: #444;
+  --el-wf-inverse: #eee;
+  --el-wf-line-light: #bbb;
+  --el-wf-border: #ddd;
+  --el-wf-strong: #555;
+  --el-wf-body-light: #555;
+  --el-wf-body-dark: #c9c9c9;
+  --el-wf-dark: #242424;
+  --el-wf-service: #ededed;
+  --el-wf-prices: #e9e9e9;
+  --el-wf-conditions: #d2d2d2;
+  --el-wf-panel: #e8e8e8;
+  --el-wf-cases: #e2e2e2;
+  --el-wf-tab: #e4e4e4;
+  --el-wf-muted: #ccc;
+  --el-wf-outline: #888;
+  --el-wf-white: #fff;
+}
