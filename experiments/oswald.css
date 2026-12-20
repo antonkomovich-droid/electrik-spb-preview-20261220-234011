@@ -1,0 +1,200 @@
+.el-oswald {
+  --type-heading: Inter, Arial, sans-serif;
+  --oswald-display: Oswald, "Arial Narrow", sans-serif;
+  --play-display-tracking: 0;
+  --play-heading-tracking: 0;
+  --play-hero-line: 1.08;
+  --play-heading-line: 1.1;
+}
+
+.el-oswald main #hero .el-hero-copy h1,
+.el-oswald .el-site-footer--editorial .el-site-footer-direct,
+.el-oswald .el-contact-display,
+.el-oswald main > section .el-wf-wrap h2,
+.el-oswald #el-quiz-modal :is(.el-dialog-head h2, .el-quiz-summary > h3),
+.el-oswald main #prices-alternative .el-price-visit-lead strong {
+  font-family: var(--oswald-display);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.el-oswald main #hero .el-hero-copy h1 {
+  font-size: clamp(42px, 4vw, 74px);
+}
+
+.el-oswald .el-site-footer--editorial .el-site-footer-direct,
+.el-oswald .el-contact-display,
+.el-oswald main > section .el-wf-wrap h2 {
+  font-size: clamp(30px, 3vw, 48px);
+}
+
+.el-oswald main > section .el-wf-wrap h2 {
+  max-width: 26ch;
+}
+
+.el-oswald main #quiz-alternative .el-quiz-alternative-copy h3 {
+  font-size: clamp(22px, 2vw, 32px);
+}
+
+.el-oswald :is(.el-content-service label, .el-case-carousel-name, .el-work-header h3, .el-diagnostics-compact h3) {
+  font-family: var(--type-body);
+  font-weight: 600;
+  letter-spacing: -.012em;
+}
+
+.el-oswald :is(#prices-alternative, #el-full-price) .el-price-alt-list tbody th,
+.el-oswald #prices-alternative .el-price-alt-list tbody th > strong {
+  font-family: var(--type-body);
+  font-weight: 500;
+}
+
+.el-oswald :is(#prices-alternative, #el-full-price) .el-price-alt-list tbody td:last-child,
+.el-oswald #prices-alternative .el-price-alt-list tbody td:last-child > strong {
+  font-family: var(--type-body);
+  font-weight: 600;
+}
+
+.el-oswald :is(button, .el-hero-nav a) {
+  font-family: var(--type-body);
+  font-weight: 500;
+}
+
+@media (width <= 760px) {
+  .el-oswald main #hero .el-hero-copy h1 { font-size: clamp(30px, 7.5vw, 46px); }
+}
+.el-oswald #diagnostics-compact .el-diagnostics-number {
+  font-family: var(--oswald-display);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.el-oswald #hero .el-wf-hero-art::before {
+  right: 0;
+}
+
+
+.el-oswald #services .el-content-services:not(#el-service-0) .el-content-photo {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-divider-inset);
+  border-radius: var(--play-image-radius);
+  background: var(--color-raised);
+}
+
+.el-oswald #services .el-content-services:not(#el-service-0) .el-content-photo::before {
+  content: "Фото услуги";
+  padding-inline: var(--space-small);
+  color: var(--color-text-muted);
+  font: 500 var(--type-meta)/1.3 var(--type-body);
+  text-align: center;
+}
+
+
+.el-oswald .el-dialog-case .el-case-photo-placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-divider-inset);
+  border-radius: var(--play-image-radius);
+  background: var(--color-section);
+}
+
+.el-oswald .el-dialog-case .el-case-photo-placeholder::before {
+  content: "Фото работы";
+  color: var(--color-text-muted);
+  font: 500 var(--type-meta)/1.3 var(--type-body);
+}
+
+
+.el-oswald .el-dialog-case .el-content-gallery .el-content-photo[data-stock-photo] {
+  background-image: var(--stock-photo);
+  background-position: center;
+  background-size: cover;
+}
+
+.el-oswald {
+  --brand-accent-hover: color-mix(in srgb, var(--brand-accent) 87%, var(--brand-ink));
+}
+
+.el-oswald #hero a.el-hero-call:hover,
+.el-oswald #prices-alternative .el-full-price-button:hover {
+  background-color: var(--brand-accent-hover);
+}
+
+.el-oswald #prices-alternative .el-full-price-button:hover {
+  border-color: var(--brand-accent-hover);
+}
+
+.el-letter-word { display: inline-block; }
+
+.el-letter-window {
+  display: inline-block;
+  vertical-align: top;
+  overflow: clip;
+  overflow-clip-margin: 0;
+}
+
+.el-letter-reel {
+  position: relative;
+  display: block;
+}
+
+.el-letter-reel > [aria-hidden] {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .el-letter-reel {
+    transition: translate 260ms cubic-bezier(.22, 1, .36, 1);
+    transition-delay: var(--letter-delay);
+  }
+
+  :is(a, button:enabled):is(:hover, :focus-visible) .el-letter-reel {
+    translate: 0 -100%;
+  }
+}
+
+.el-letter-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .el-oswald :is(.el-primary-action, .el-full-price-button) {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+}
+
+.el-oswald #hero :is(a[href], button:enabled) {
+  cursor: pointer;
+}
+
+
+.el-oswald #el-quiz-modal #el-quiz-modal-title {
+  max-width: none;
+  font-size: clamp(16px, 4.5vw, 24px);
+  white-space: nowrap;
+}
+
+.el-oswald #el-quiz-modal [data-quiz-question] {
+  font-family: var(--type-body);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.el-oswald #hero .el-hero-brand {
+  align-items: center;
+  font-size: clamp(19px, 1.55vw, 25px);
+}
+
+.el-oswald #hero .el-hero-brand > span:first-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

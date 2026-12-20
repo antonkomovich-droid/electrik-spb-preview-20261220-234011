@@ -1,0 +1,160 @@
+.el-warranty {
+  padding-block: 0 var(--space-section);
+  background: var(--color-raised);
+}
+
+.el-warranty-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(32px, 5vw, 88px);
+  min-height: clamp(520px, 36vw, 690px);
+  padding: clamp(24px, 3vw, 52px);
+  border-radius: var(--play-panel-radius);
+  background: var(--color-inverse);
+  color: var(--brand-white);
+}
+
+.el-warranty-panel::before,
+.el-warranty-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.el-warranty-panel::before {
+  z-index: -2;
+  background: url("../assets/generated/warranty-handover.jpg") 64% center / cover no-repeat;
+}
+
+.el-warranty-panel::after {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(9 17 29 / 89%), rgb(9 17 29 / 69%) 43%, rgb(9 17 29 / 22%) 100%),
+    linear-gradient(0deg, rgb(9 17 29 / 88%), transparent 58%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .el-warranty-panel::before {
+    inset-block: -40px;
+    transform: translateY(var(--warranty-photo-shift, 0px));
+  }
+}
+
+.el-warranty-copy .el-section-label {
+  background: var(--color-raised);
+}
+
+#el-warranty-title {
+  max-width: 24ch;
+  margin: 0;
+  color: inherit;
+}
+
+.el-warranty-copy p,
+.el-warranty-details p {
+  margin: 0;
+  font: 400 var(--type-text)/var(--play-copy-line) var(--type-body);
+}
+
+#warranty .el-warranty-copy p {
+  max-width: 58ch;
+  margin-top: var(--space-stack);
+  color: var(--brand-white);
+}
+
+.el-playground-preview #warranty .el-primary-action:not([hidden]) {
+  margin-top: var(--space-content);
+  background: var(--brand-white);
+  color: var(--brand-accent);
+}
+
+.el-playground-preview #warranty .el-primary-action:hover {
+  background: var(--brand-selected-surface);
+}
+
+.el-playground-preview #warranty .el-primary-action::after {
+  background-color: var(--brand-accent);
+  background-image: url("../assets/icons/arrow-right-light.svg");
+}
+
+.el-warranty-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--section-column-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.el-warranty-details h3 {
+  margin: 0 0 var(--space-control);
+  color: inherit;
+  font: 500 var(--type-card)/var(--play-card-line) var(--type-body);
+}
+
+.el-warranty-details li {
+  --warranty-rule-height: 28px;
+  position: relative;
+  padding-bottom: calc(var(--space-stack) + var(--warranty-rule-height));
+}
+
+.el-warranty-details li::before,
+.el-warranty-details li::after {
+  content: "";
+  position: absolute;
+  background: rgb(255 255 255 / 42%);
+  pointer-events: none;
+}
+
+.el-warranty-details li::before {
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 1px;
+  height: var(--warranty-rule-height);
+}
+
+.el-warranty-details li::after {
+  inset-inline: var(--space-control) 0;
+  bottom: calc((var(--warranty-rule-height) - 1px) / 2);
+  height: 1px;
+}
+
+.el-warranty-details p {
+  max-width: 42ch;
+  color: var(--brand-white);
+}
+
+@media (width <= 760px) {
+  .el-warranty-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden; min-height: 0; }
+
+  .el-warranty-details {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-panel-stack);
+  }
+}
+
+.el-work-act-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  margin: 0;
+}
+
+.el-work-act-fields :is(dt, dd) {
+  margin: 0;
+  padding-block: var(--space-stack);
+  border-top: 1px solid var(--color-divider-subtle);
+  overflow-wrap: anywhere;
+}
+
+.el-work-act-fields dt {
+  padding-inline-end: var(--space-stack);
+  font-weight: 500;
+}

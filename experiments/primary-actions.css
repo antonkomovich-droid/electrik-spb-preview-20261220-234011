@@ -1,0 +1,66 @@
+.el-playground-preview .el-primary-action:not([hidden]),
+.el-playground-preview :is(#quiz, #el-quiz-modal) .el-quiz-navigation .el-primary-action:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  padding-block: 12px;
+  padding-inline: 24px 12px;
+  background: #262626;
+  color: #fff;
+  text-align: left;
+}
+
+.el-playground-preview .el-hero-call.el-primary-action {
+  align-self: center;
+  text-decoration: none;
+}
+
+.el-playground-preview .el-hero-call.el-primary-action:hover {
+  background: #444;
+}
+
+.el-playground-preview .el-primary-action::after {
+  content: "";
+  flex: 0 0 44px;
+  height: 44px;
+  margin-inline-start: auto;
+  border-radius: 5px;
+  background: #fff url("../assets/icons/arrow-right.svg") center / 20px 20px no-repeat;
+}
+
+.el-playground-preview .el-primary-action:enabled:hover,
+.el-playground-preview :is(#quiz, #el-quiz-modal) .el-quiz-navigation .el-primary-action:enabled:hover {
+  background: #444;
+}
+
+.el-playground-preview .el-hero-action.el-primary-action:not([hidden]) {
+  min-width: min(100%, 240px);
+  font-size: 16px;
+}
+
+.el-playground-preview .el-hero-action.el-primary-action::after {
+  flex-basis: 48px;
+  height: 48px;
+  background-size: 22px 22px;
+}
+
+.el-playground-preview .el-hero-note-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: var(--play-hero-note-icon-offset);
+}
+
+.el-playground-preview .el-hero-note-dots > span {
+  width: 7px;
+  height: 7px;
+  background: color-mix(in srgb, var(--color-on-action) 30%, transparent);
+  border-radius: 50%;
+}
+
+.el-playground-preview .el-hero-note-dots > .el-hero-note-dot-filled {
+  background: var(--color-on-action);
+}

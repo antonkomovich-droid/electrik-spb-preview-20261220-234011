@@ -1,0 +1,137 @@
+#diagnostics-cards[hidden], #cases[hidden] { display: none !important; }
+
+.el-case-carousel {
+  padding-block: var(--space-section);
+  background: var(--color-section);
+  color: var(--color-ink);
+}
+
+.el-case-carousel-heading,
+.el-case-carousel-controls,
+.el-case-carousel-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack);
+}
+
+.el-case-carousel-heading {
+  justify-content: space-between;
+  margin-bottom: var(--space-content);
+}
+
+.el-case-carousel-heading h2 {
+  margin: 0;
+  color: var(--brand-accent);
+  font: 600 clamp(28px, 3.5vw, var(--type-section-heading))/var(--play-heading-line) Manrope, sans-serif;
+  letter-spacing: var(--play-heading-tracking);
+}
+
+.el-case-carousel-controls button,
+.el-case-carousel-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--play-icon-button-size);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: var(--play-button-radius);
+  background: var(--color-raised);
+}
+
+.el-case-carousel-controls button { cursor: pointer; }
+.el-case-carousel-controls span {
+  width: 24px;
+  height: 24px;
+  background: var(--brand-accent);
+  mask: url("../assets/icons/arrow-right.svg") center / contain no-repeat;
+}
+.el-case-carousel-controls button:first-child span { transform: rotate(180deg); }
+.el-case-carousel-controls button:disabled { opacity: .4; cursor: default; }
+.el-case-carousel-controls button:enabled:hover { background: var(--brand-divider); }
+
+.el-case-carousel-track {
+  --carousel-gap: var(--play-service-card-gap);
+  --carousel-overhang: var(--play-container-gutter);
+  --carousel-card-width: calc((100% - var(--carousel-overhang) - var(--carousel-gap)) / 2);
+  margin-inline-end: calc(-1 * var(--carousel-overhang));
+  display: flex;
+  column-gap: var(--carousel-gap);
+  padding-block: 4px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.el-case-carousel-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  flex: 0 0 var(--carousel-card-width);
+  box-sizing: border-box;
+  gap: var(--space-control);
+  min-width: 0;
+  padding: clamp(12px, 1.1vw, 20px);
+  border: 0;
+  border-radius: var(--play-card-radius);
+  background: var(--color-raised);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.el-case-carousel :is(button):focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: -3px;
+}
+
+.el-case-carousel .el-case-carousel-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 600 / 529;
+  max-height: 476.1px;
+  border-radius: var(--play-image-radius);
+  background-color: var(--color-media);
+}
+
+.el-case-carousel-meta {
+  color: var(--color-text-muted);
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
+  margin-top: var(--space-control);
+}
+
+.el-case-carousel-name {
+  font: 600 var(--type-card)/var(--play-card-line) Manrope, sans-serif;
+  letter-spacing: var(--type-card-tracking);
+}
+
+.el-case-carousel-footer {
+  justify-content: space-between;
+}
+
+.el-case-carousel-arrow { background: var(--brand-accent); }
+.el-case-carousel-arrow img { filter: brightness(0) invert(1); }
+
+.el-case-carousel-progress {
+  position: relative;
+  height: 3px;
+  margin-top: var(--space-panel-stack);
+  background: var(--brand-divider);
+  border-radius: 2px;
+}
+
+.el-case-carousel-progress span {
+  position: absolute;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand-accent);
+}
+
+@media (max-width: 850px) {
+  .el-case-carousel-track { --carousel-overhang: 0px; --carousel-card-width: 75%; }
+}
+
+@media (max-width: 540px) {
+  .el-case-carousel-track { --carousel-card-width: 88%; }
+}

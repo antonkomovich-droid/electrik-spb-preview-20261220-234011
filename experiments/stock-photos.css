@@ -1,0 +1,126 @@
+/* Иллюстративные фотографии Pexels. Идентификаторы указаны рядом с файлами. */
+[data-stock-photo="panel"] { --stock-photo: url("../assets/stock/panel.jpg"); } /* 257736 */
+[data-stock-photo="panel-work"] { --stock-photo: url("../assets/stock/panel-work.jpg"); } /* 27928762 */
+[data-stock-photo="outlet"] { --stock-photo: url("../assets/stock/outlet.jpg"); } /* 5691590 */
+[data-stock-photo="switch"] { --stock-photo: url("../assets/stock/switch.jpg"); } /* 6964263 */
+[data-stock-photo="lighting"] { --stock-photo: url("../assets/stock/lighting.jpg"); } /* 34165824 */
+[data-stock-photo="cooktop"] { --stock-photo: url("../assets/stock/cooktop.jpg"); } /* 35747335 */
+[data-stock-photo="kitchen"] { --stock-photo: url("../assets/stock/kitchen.jpg"); } /* 35747333 */
+[data-stock-photo="portrait"] { --stock-photo: url("../assets/stock/portrait.jpg"); } /* 3855654 */
+[data-stock-photo="wiring"] { --stock-photo: url("../assets/stock/wiring.jpg"); } /* 20500461 */
+
+.el-playground-preview :is(.el-content-photo, .el-work-preview, .el-work-choice-thumbnail)[data-stock-photo] {
+  background-image: var(--stock-photo);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.el-playground-preview .el-quiz-expert [data-stock-photo="portrait"] {
+  background-position: center 27%;
+}
+
+.el-playground-preview {
+  --photo-blue: color-mix(in srgb, var(--brand-accent) 72%, var(--brand-dark));
+  --photo-blue-strong: color-mix(in srgb, var(--photo-blue) 87%, transparent);
+  --photo-blue-medium: color-mix(in srgb, var(--photo-blue) 66%, transparent);
+  --photo-blue-light: color-mix(in srgb, var(--photo-blue) 42%, transparent);
+}
+
+.el-playground-preview .el-wf-hero-art::before,
+.el-playground-preview .el-wf-hero-art::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.el-playground-preview .el-wf-hero-art::before {
+  background: url("../assets/stock/hero-electrician-daylight.jpg") 62% top / cover no-repeat;
+}
+
+.el-playground-preview .el-wf-hero-art::after {
+  background: linear-gradient(180deg, #101317a8, transparent 19%),
+    linear-gradient(0deg, #10131738, transparent 39%),
+    linear-gradient(90deg, rgb(12 18 28 / 82%) 0%, rgb(12 18 28 / 73%) 25%, rgb(12 18 28 / 49%) 42%, rgb(12 18 28 / 16%) 59%, rgb(12 18 28 / 8%) 76%, rgb(12 18 28 / 13%) 100%);
+}
+
+@media (width > 1050px) {
+  .el-playground-preview .el-wf-hero-art {
+    overflow: hidden;
+  }
+
+  .el-playground-preview .el-wf-hero-art::before {
+    left: -9%;
+    bottom: -12%;
+    background-position: 55% top;
+  }
+}
+
+@media (width <= 700px) {
+  .el-playground-preview .el-wf-hero-art::before {
+    background-position: 70% top;
+  }
+
+  .el-playground-preview .el-wf-hero-art::after {
+    background: linear-gradient(180deg, #101317a8, #10131745 32%, #101317b8 65%, #101317ed);
+  }
+}
+
+.el-playground-preview main > #diagnostics {
+  background-image: linear-gradient(180deg, transparent 48%, var(--photo-blue-light) 100%),
+    linear-gradient(90deg, var(--photo-blue-strong), var(--photo-blue-medium) 34%, var(--photo-blue-light) 78%),
+    url("../assets/stock/diagnostics.jpg?v=switchboard");
+  background-position: center, center, 65% center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@media (width > 850px) {
+  .el-playground-preview #diagnostics[data-diagnostics-scroll] {
+    background-attachment: fixed;
+  }
+}
+
+.el-playground-preview .el-wf-hero-art[data-hero-motion] {
+  overflow: hidden;
+}
+
+.el-playground-preview .el-wf-hero-art[data-hero-motion]::before {
+  top: -20px;
+  transform: translateY(var(--hero-photo-shift, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-playground-preview .el-wf-hero-art[data-hero-motion]::before {
+    top: 0;
+    transform: none;
+  }
+}
+:is(#services, #cases, #cases-carousel, dialog[id^="el-case-"]) [data-stock-photo="panel"] { --stock-photo: url("../assets/generated/panel.jpg"); }
+:is(#services, #cases, #cases-carousel, dialog[id^="el-case-"]) [data-stock-photo="panel-work"] { --stock-photo: url("../assets/generated/panel-work.jpg"); }
+:is(#services, #cases, #cases-carousel, dialog[id^="el-case-"]) [data-stock-photo="outlet"] { --stock-photo: url("../assets/generated/outlet.jpg"); }
+:is(#services, #cases, #cases-carousel, dialog[id^="el-case-"]) [data-stock-photo="switch"] { --stock-photo: url("../assets/generated/switch.jpg"); }
+:is(#services, #cases, #cases-carousel, dialog[id^="el-case-"]) [data-stock-photo="lighting"] { --stock-photo: url("../assets/generated/lighting.jpg"); }
+:is(#services, #cases, #cases-carousel, dialog[id^="el-case-"]) [data-stock-photo="cooktop"] { --stock-photo: url("../assets/generated/cooktop.jpg"); }
+:is(#services, #cases, #cases-carousel, dialog[id^="el-case-"]) [data-stock-photo="kitchen"] { --stock-photo: url("../assets/generated/kitchen.jpg"); }
+:is(#services, #cases, #cases-carousel, dialog[id^="el-case-"]) [data-stock-photo="wiring"] { --stock-photo: url("../assets/generated/wiring.jpg"); }
+
+#el-service-0 [data-stock-photo="panel"] { --stock-photo: url("../assets/generated/urgent-light-switch.jpg"); }
+#el-service-0 [data-stock-photo="panel-work"] { --stock-photo: url("../assets/generated/urgent-breaker-panel.jpg"); }
+#el-service-0 [data-stock-photo="outlet"] { --stock-photo: url("../assets/generated/urgent-overheated-outlet.jpg"); }
+#el-service-0 [data-stock-photo="wiring"] { --stock-photo: url("../assets/generated/urgent-multimeter.jpg"); }
+
+.el-playground-preview #el-service-0 .el-content-service .el-content-photo {
+  aspect-ratio: 1;
+}
+
+[data-stock-photo="case-room-power"] { --stock-photo: url("../assets/generated/case-room-power-ceiling.jpg"); }
+[data-stock-photo="case-kitchen-outlet"] { --stock-photo: url("../assets/generated/case-kitchen-outlet-detail.jpg"); }
+
+[data-stock-photo="case-cooktop-installation"] { --stock-photo: url("../assets/generated/case-cooktop-installation.jpg"); }
+
+
+.el-playground-preview #services .el-content-services:not(#el-service-0) .el-content-photo {
+  aspect-ratio: 1;
+  background: var(--color-media);
+}

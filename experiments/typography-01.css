@@ -1,0 +1,351 @@
+/* Содержательный каркас используется как базовый слой только в этом эксперименте. */
+@import url("../css/style.css") layer(prototype);
+
+.typography-01 {
+  --type-heading: Manrope, Arial, sans-serif;
+  --type-body: Inter, Arial, sans-serif;
+  --type-display: clamp(36px, 4.1vw, 78px);
+  --type-section: clamp(32px, 3.2vw, 60px);
+  --type-card: clamp(19px, 1.48vw, 27px);
+  --type-lead: clamp(16px, 1.15vw, 21px);
+  --type-text: clamp(15px, 1vw, 18px);
+  --type-meta: clamp(13px, .82vw, 15px);
+  --space-section: clamp(56px, 5.7vw, 112px);
+  --space-panel: clamp(18px, 1.7vw, 32px);
+  --space-grid: clamp(12px, 1.25vw, 24px);
+  --space-content: clamp(24px, 2.8vw, 52px);
+
+  font: 400 var(--type-text)/1.45 var(--type-body);
+}
+
+.typography-01 .el-wf-wrap {
+  width: min(91.25%, 1600px);
+}
+
+.typography-01 main > .el-content {
+  padding-block: var(--space-section);
+}
+
+.typography-01 :is(h1, h2, h3, legend) {
+  font-family: var(--type-heading);
+  font-weight: 600;
+  overflow-wrap: normal;
+}
+
+.typography-01 h2 {
+  max-width: 22ch;
+  font-size: var(--type-section);
+  line-height: 1.02;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+.typography-01 :is(h3, legend) {
+  font-size: var(--type-card);
+  line-height: 1.12;
+  letter-spacing: -.037em;
+}
+
+.typography-01 :is(.el-content, .el-content-dialog) {
+  font-size: var(--type-text);
+  line-height: 1.45;
+}
+
+.typography-01 .el-content .el-wf-wrap > p {
+  max-width: 57ch;
+  margin: clamp(12px, 1.15vw, 22px) 0 0;
+  font-size: var(--type-lead);
+  line-height: 1.35;
+  letter-spacing: -.022em;
+}
+
+.typography-01 :is(.el-content-button, .el-content-tab, .el-content-link, .el-hero-call, .el-hero-action) {
+  font: 600 var(--type-meta)/1.2 var(--type-heading);
+  letter-spacing: -.022em;
+}
+
+.typography-01 :is(.el-content-button, .el-hero-call, .el-hero-action) {
+  padding: .8em 1.25em;
+}
+
+.typography-01 :is(.el-content-button, .el-content-tab) {
+  min-height: 42px;
+}
+
+.typography-01 .el-hero-header {
+  min-height: 56px;
+  padding: 8px clamp(14px, 1.35vw, 24px);
+  font: 500 var(--type-meta)/1.2 var(--type-body);
+}
+
+.typography-01 .el-hero-nav {
+  gap: 8px clamp(16px, 2vw, 32px);
+  letter-spacing: -.035em;
+}
+
+.typography-01 .el-hero-phone {
+  font: 600 var(--type-text)/1.15 var(--type-heading);
+  letter-spacing: -.025em;
+}
+
+.typography-01 .el-wf-hero-content {
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 110px);
+  padding-top: clamp(32px, 6svh, 70px);
+}
+
+.typography-01 .el-hero-copy h1 {
+  font-size: var(--type-display);
+  line-height: .96;
+  letter-spacing: -.052em;
+  text-wrap: pretty;
+}
+
+.typography-01 .el-hero-copy p {
+  max-width: 54ch;
+  margin-block: clamp(18px, 2.6svh, 28px);
+  font-size: var(--type-lead);
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+
+.typography-01 .el-hero-action {
+  min-height: 54px;
+  padding-inline: clamp(22px, 2.6vw, 48px);
+  font-size: var(--type-text);
+}
+
+.typography-01 .el-hero-principles {
+  gap: clamp(8px, 1svh, 12px);
+}
+
+.typography-01 .el-hero-principles li {
+  min-height: clamp(74px, 12svh, 132px);
+  padding: clamp(14px, 1.5vw, 26px);
+}
+
+.typography-01 .el-hero-principles strong {
+  font: 600 var(--type-card)/1.13 var(--type-heading);
+  letter-spacing: -.035em;
+}
+
+.typography-01 .el-hero-principles span {
+  font-size: var(--type-meta);
+}
+
+.typography-01 :is(.el-content-tabs, .el-content-services, .el-content-answers) {
+  gap: var(--space-grid);
+}
+
+.typography-01 .el-content-tabs {
+  margin: var(--space-content) 0 var(--space-grid);
+}
+
+.typography-01 .el-content-tab {
+  padding: .7em 1em;
+  min-height: 48px;
+}
+
+.typography-01 .el-content-service {
+  position: relative;
+  min-height: clamp(250px, 24vw, 425px);
+  padding: var(--space-panel);
+}
+
+.typography-01 .el-content-service .el-content-photo {
+  width: 50%;
+  max-width: min(150px, calc(100% - 32px));
+  margin-bottom: clamp(22px, 3.3vw, 56px);
+}
+
+.typography-01 .el-content-service label {
+  font: 600 var(--type-card)/1.14 var(--type-heading);
+  letter-spacing: -.035em;
+}
+
+.typography-01 .el-content-service label::after {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  content: "";
+}
+
+.typography-01 .el-content-service input[type="checkbox"] {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--space-panel);
+  inset-inline-end: var(--space-panel);
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.typography-01 .el-content-service:has(input:checked) {
+  box-shadow: inset 0 0 0 1px var(--el-wf-strong);
+}
+
+.typography-01 .el-content-service:has(input:focus-visible) {
+  outline: 2px solid var(--el-wf-dark);
+  outline-offset: 3px;
+}
+
+.typography-01 .el-content-service p {
+  max-width: 34ch;
+}
+
+.typography-01 :is(.el-content-price-grid, .el-content-quiz-grid) {
+  gap: var(--space-grid);
+  margin-top: var(--space-content);
+}
+
+.typography-01 .el-content-price-grid {
+  grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr);
+}
+
+.typography-01 .el-content-table :where(th, td) {
+  padding: clamp(11px, 1.08vw, 19px) clamp(10px, 1.5vw, 25px);
+}
+
+.typography-01 .el-content-table tbody th {
+  font-weight: 500;
+}
+
+.typography-01 .el-content-table small {
+  margin-top: .2em;
+  font-size: var(--type-meta);
+}
+
+.typography-01 .el-content-conditions {
+  padding: var(--space-panel);
+}
+
+.typography-01 main > .el-content-dark {
+  padding-block: clamp(32px, 6.5svh, 72px);
+}
+
+.typography-01 .el-content-dark .el-wf-wrap > p {
+  margin-bottom: clamp(34px, 6svh, 68px);
+}
+
+.typography-01 .el-content-steps {
+  --el-step-gap: clamp(18px, 2.3vw, 42px);
+}
+
+.typography-01 .el-content-steps p {
+  max-width: 30ch;
+  margin: .7em 0;
+}
+
+.typography-01 .el-content-step-number {
+  margin-bottom: clamp(12px, 1.4vw, 24px);
+  font: 500 var(--type-meta)/1.35 var(--type-heading);
+}
+
+.typography-01 .el-content-case-head {
+  align-items: flex-end;
+  margin-bottom: var(--space-content);
+}
+
+.typography-01 .el-content-track {
+  --el-case-gap: var(--space-grid);
+}
+
+.typography-01 .el-content-case {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: clamp(240px, 25vw, 440px);
+  gap: var(--space-grid);
+  padding: clamp(10px, .95vw, 17px);
+}
+
+.typography-01 .el-content-case > div:last-child {
+  padding: clamp(6px, .85vw, 15px) clamp(4px, .8vw, 14px) clamp(4px, .8vw, 14px) 0;
+}
+
+.typography-01 .el-content-case p {
+  font-size: var(--type-meta);
+}
+
+.typography-01 .el-content-quiz-grid {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  padding: clamp(9px, 1vw, 18px);
+}
+
+.typography-01 .el-content-quiz {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(380px, 37vw, 680px);
+  padding: var(--space-panel);
+}
+
+.typography-01 .el-content-quiz-nav {
+  margin-top: auto;
+}
+
+.typography-01 [data-quiz-position] {
+  margin-top: clamp(20px, 3.2vw, 52px);
+  font-size: var(--type-meta);
+}
+
+.typography-01 .el-content-answers label {
+  font: 500 var(--type-meta)/1.35 var(--type-body);
+}
+
+.typography-01 .el-content-answers .el-content-photo {
+  aspect-ratio: 1.35;
+}
+
+.typography-01 .el-content-quiz-aside {
+  padding: var(--space-panel) clamp(14px, 1.3vw, 24px);
+}
+
+.typography-01 .el-content-quiz-aside .el-content-photo {
+  width: clamp(58px, 5.5vw, 104px);
+}
+
+.typography-01 .el-content-dialog h2 {
+  font-size: clamp(28px, 3vw, 46px);
+}
+
+@media (width <= 850px) {
+  .typography-01 :is(.el-content-price-grid, .el-content-quiz-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .typography-01 .el-content-service {
+    min-height: 230px;
+  }
+
+  .typography-01 .el-content-quiz {
+    min-height: auto;
+  }
+}
+
+@media (width <= 700px) {
+  .typography-01 .el-wf-hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .typography-01 .el-hero-copy h1 {
+    font-size: clamp(30px, 8.5vw, 46px);
+  }
+
+  .typography-01 .el-hero-city {
+    white-space: normal;
+  }
+
+  .typography-01 .el-content-service label {
+    font-size: 17px;
+  }
+
+  .typography-01 .el-content-case {
+    min-height: 230px;
+  }
+}
+
+@media (width <= 380px) {
+  .typography-01 .el-content-case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

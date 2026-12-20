@@ -1,0 +1,159 @@
+.el-final-contact {
+  padding-block: 0 var(--space-section);
+  background: var(--color-raised);
+  font-family: var(--type-body);
+}
+
+.el-final-contact-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--section-column-gap);
+  box-sizing: border-box;
+  min-height: 660px;
+  padding: 40px;
+  border-radius: var(--play-panel-radius);
+  background: var(--brand-accent);
+}
+
+.el-final-contact-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-content);
+  color: var(--color-raised);
+}
+
+.el-final-contact-info .el-section-label {
+  background: color-mix(in srgb, var(--color-raised) 17%, transparent);
+  color: inherit;
+}
+
+.el-final-contact-info .el-section-label::before {
+  color: inherit;
+  background: radial-gradient(circle, var(--brand-white) 2px, transparent 2.2px) 0 0 / 6px 6px;
+}
+
+#el-final-contact-title {
+  margin: 0;
+  color: var(--brand-white);
+}
+
+#contact-request .el-final-contact-info p {
+  color: var(--brand-white);
+  max-width: 42ch;
+  margin: var(--space-stack) 0 0;
+  font: 400 var(--type-text)/var(--play-copy-line) var(--type-body);
+}
+
+.el-final-contact-call {
+  padding-top: var(--space-panel-stack);
+  border-top: 1px solid color-mix(in srgb, var(--color-raised) 32%, transparent);
+}
+
+.el-final-contact-call a {
+  color: inherit;
+  font: 500 clamp(26px, 3vw, 48px)/1.12 var(--type-body);
+  text-decoration: none;
+}
+
+.el-final-contact-call a:hover { text-decoration: underline; }
+
+.el-final-contact-form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-stack);
+  margin: 0;
+  padding: 40px;
+  border-radius: var(--play-card-radius);
+  background: var(--color-raised);
+  color: var(--color-ink);
+}
+
+#el-final-request-title {
+  margin: 0 0 var(--space-control);
+  font: 600 var(--type-card)/var(--play-card-line) var(--type-body);
+}
+
+.el-final-contact-form .el-content-field { display: flex; margin: 0; }
+.el-final-contact-form .el-final-contact-task { flex: 1; }
+
+.el-playground-preview .el-final-contact-form .el-content-field :is(input, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 54px;
+  padding: var(--space-stack) var(--space-panel-stack);
+  border: 0;
+  background: #F2F2F2;
+  color: var(--color-ink);
+  font: 400 var(--type-text)/1.5 var(--type-body);
+}
+
+.el-playground-preview .el-final-contact-form .el-content-field textarea { min-height: 112px; }
+
+.el-final-contact-attachment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control) var(--space-stack);
+  font-size: var(--type-meta);
+  overflow-wrap: anywhere;
+}
+
+.el-final-contact-upload {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-control);
+  padding-block: var(--space-control);
+  color: var(--brand-accent);
+  cursor: pointer;
+}
+
+.el-final-contact-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.el-final-contact-upload:focus-within {
+  outline: var(--play-focus-ring);
+  outline-offset: 3px;
+}
+
+.el-final-contact-upload svg { width: 20px; height: 20px; }
+
+.el-final-contact-remove {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.el-final-contact-form .el-primary-action { width: 100%; }
+.el-final-contact-form .el-dialog-consent { margin: 0; }
+.el-final-contact-form .el-dialog-consent a { color: inherit; text-decoration: underline; }
+
+.el-final-contact-status {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--type-meta);
+}
+
+.el-final-contact-status:empty { display: none; }
+
+.el-final-contact-consent { width: min(550px, calc(100% - 32px)); }
+
+@media (width <= 850px) {
+  .el-final-contact-panel {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: var(--space-panel-stack);
+  }
+
+  .el-final-contact-form { padding: var(--space-panel-stack); }
+}

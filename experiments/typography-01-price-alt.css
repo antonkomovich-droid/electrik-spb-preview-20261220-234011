@@ -1,0 +1,475 @@
+.el-playground-preview main > #prices-alternative {
+  padding-block: var(--space-section);
+  background: var(--color-choice);
+}
+
+.el-playground-preview #prices-alternative .el-wf-wrap > p {
+  margin-top: var(--space-control);
+  font-size: var(--type-text);
+  color: var(--color-text-muted);
+}
+
+.el-price-alt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr);
+  align-items: start;
+  gap: var(--space-grid);
+  margin-top: var(--space-content);
+}
+
+.el-price-alt-list {
+  width: 100%;
+  --price-table-gutter: clamp(12px, 1.5vw, 24px);
+  --price-table-text-inset: calc(var(--price-table-gutter) + clamp(8px, 1vw, 14px));
+  padding: 0 0 var(--space-control);
+  border-spacing: 0;
+  border-radius: var(--play-card-radius);
+  background: var(--color-raised);
+  color: var(--color-ink);
+  text-align: left;
+}
+
+.el-price-alt-list :is(th, td) {
+  padding: clamp(13px, 1.25vw, 18px) 0;
+}
+
+.el-price-alt-list thead th {
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-size: var(--type-meta);
+  font-weight: 600;
+}
+
+.el-price-alt-list thead th:first-child {
+  border-start-start-radius: var(--play-card-radius);
+}
+
+.el-price-alt-list thead th:last-child {
+  border-start-end-radius: var(--play-card-radius);
+}
+
+.el-price-alt-list tbody tr + tr :is(th, td) {
+  border-top: 1px solid var(--color-divider-subtle);
+}
+
+.el-price-alt-list tr > :first-child {
+  padding-inline: var(--price-table-text-inset) clamp(10px, 2vw, 28px);
+}
+
+.el-price-alt-list tr > :nth-child(2) {
+  padding-inline: clamp(8px, 1.65vw, 24px);
+  text-align: left;
+}
+
+.el-price-alt-list .el-price-alt-unit {
+  color: var(--color-text-muted);
+  font-size: var(--type-meta);
+}
+
+.el-price-alt-list tr > :last-child {
+  padding-inline: clamp(8px, 1.65vw, 24px) var(--price-table-text-inset);
+  text-align: right;
+}
+
+.el-price-alt-list strong,
+.el-price-alt-list small {
+  display: block;
+}
+
+.el-price-alt-list :is(th, td) strong {
+  font: 600 clamp(16px, 1.26vw, 22px)/1.2 var(--type-heading);
+}
+
+.el-price-alt-list small {
+  margin-top: 3px;
+  font-size: var(--type-meta);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.el-price-alt-list td strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.el-price-alt-list td strong span {
+  color: var(--color-text-muted);
+  font: 500 var(--type-meta)/1 var(--type-body);
+}
+
+.el-price-alt-visit {
+  position: sticky;
+  top: 24px;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: var(--play-panel-radius);
+  background: var(--color-section);
+  color: var(--color-ink);
+}
+
+.el-playground-preview #prices-alternative .el-price-alt-visit h3 {
+  margin: 0;
+  font: 600 clamp(24px, 1.85vw, 32px)/1.1 var(--type-heading);
+  letter-spacing: var(--type-card-tracking);
+}
+
+.el-price-alt-terms {
+  display: grid;
+  gap: var(--space-stack);
+  margin: 16px 0 26px;
+}
+
+.el-price-visit-lead,
+.el-price-alt-terms {
+  padding-bottom: var(--space-stack);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-divider) 65%, transparent);
+}
+
+.el-price-alt-terms p {
+  margin: 0;
+}
+
+.el-price-alt-terms p + p {
+  padding-top: var(--space-stack);
+  border-top: 1px solid color-mix(in srgb, var(--color-divider) 65%, transparent);
+}
+
+.el-playground-preview #prices-alternative .el-price-alt-visit button {
+  width: 100%;
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.el-playground-preview #prices-alternative .el-price-alt-visit button:hover {
+  background: var(--color-action-hover);
+}
+
+@media (width <= 850px) {
+  .el-price-alt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .el-price-alt-visit {
+    position: static;
+  }
+}
+
+.el-price-main {
+  min-width: 0;
+}
+
+.el-playground-preview #prices-alternative .el-full-price-button {
+  width: 100%;
+  margin-top: var(--space-stack);
+  border: 0;
+  background: var(--color-inset);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.el-playground-preview #prices-alternative .el-full-price-button:hover {
+  background: var(--color-surface-hover);
+}
+
+.el-price-alt-list td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.el-price-visit-lead {
+  display: grid;
+  gap: var(--space-small);
+  margin: 16px 0;
+}
+
+.el-price-visit-lead strong {
+  font: 600 clamp(38px, 4vw, 64px)/1 var(--type-heading);
+  letter-spacing: var(--type-card-tracking);
+}
+
+.el-playground-preview .el-dialog.el-full-price {
+  width: min(1364px, calc(100% - 24px));
+  height: min(748px, calc(100dvh - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: clamp(16px, 2.4vw, 32px);
+  background: var(--color-raised);
+}
+
+.el-full-price[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack);
+  overflow: hidden;
+}
+
+.el-full-price .el-dialog-head {
+  margin-bottom: 0;
+  padding-inline-end: 48px;
+}
+
+.el-full-price-search {
+  flex: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--play-field-radius);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.el-full-price-layout {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(180px, 22%) minmax(0, 1fr);
+  gap: var(--space-stack);
+  min-height: 0;
+}
+
+.el-full-price-categories {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.el-full-price-categories button {
+  flex: none;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--play-field-radius);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--type-text);
+  text-align: left;
+}
+
+.el-full-price-categories button:hover {
+  background: var(--color-surface-hover);
+}
+
+.el-full-price-categories button[aria-pressed="true"] {
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: 600;
+}
+
+.el-full-price-results {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.el-playground-preview .el-full-price .el-full-price-result-title {
+  margin: 0 0 var(--space-small);
+  font: 600 var(--type-card)/var(--play-card-line) var(--type-heading);
+}
+
+.el-full-price-status {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-meta);
+}
+
+.el-full-price-status:empty {
+  display: none;
+}
+
+.el-full-price-scroll {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #999 transparent;
+}
+
+.el-full-price-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.el-full-price-table {
+  --full-price-cell-inset: 12px;
+  padding: 0;
+  table-layout: fixed;
+  font-size: var(--type-text);
+  line-height: 1.4;
+}
+
+.el-full-price-amount-col {
+  width: clamp(94px, 14vw, 152px);
+}
+
+.el-full-price-table.el-price-alt-list tr > :is(th, td) {
+  padding: 10px var(--full-price-cell-inset);
+}
+
+.el-full-price-table tbody th {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.el-full-price-table tbody td:last-child {
+  white-space: nowrap;
+}
+
+.el-full-price-table :is(.el-full-price-category, .el-full-price-subcategory) th[colspan] {
+  padding-block: 16px 8px;
+  text-align: left;
+}
+
+.el-full-price-table .el-full-price-category th {
+  font: 600 var(--type-card)/1.2 var(--type-heading);
+}
+
+.el-full-price-table .el-full-price-subcategory th {
+  color: var(--color-text-muted);
+  font-size: var(--type-meta);
+}
+
+@media (width <= 650px) {
+  .el-full-price-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .el-full-price-categories {
+    flex-direction: row;
+    padding-block: 3px;
+  }
+
+  .el-full-price-categories button {
+    white-space: nowrap;
+  }
+
+  .el-full-price-table {
+    --full-price-cell-inset: 6px;
+  }
+
+  .el-full-price-amount-col {
+    width: 86px;
+  }
+
+}
+
+#prices-alternative .el-price-alt-list tbody :is(th, td) > strong {
+  font-size: 20px;
+}
+
+.el-playground-preview #el-full-price[open] {
+  --price-dialog-inset: clamp(20px, 3vw, 44px);
+  gap: var(--space-panel-stack);
+  padding: var(--price-dialog-inset);
+  border-radius: var(--play-panel-radius);
+}
+
+.el-playground-preview #el-full-price .el-dialog-close {
+  position: absolute;
+  inset: var(--price-dialog-inset) var(--price-dialog-inset) auto auto;
+}
+
+#el-full-price .el-dialog-head h2 { color: var(--brand-accent); }
+
+#el-full-price .el-dialog-head p {
+  max-width: 62ch;
+  margin-top: var(--space-stack);
+  color: var(--color-text-muted);
+}
+
+#el-full-price .el-full-price-search {
+  min-height: 52px;
+  padding-inline: var(--space-panel-stack);
+  background: var(--color-section);
+}
+
+#el-full-price .el-full-price-layout {
+  gap: clamp(24px, 3vw, 48px);
+  padding-top: var(--space-control);
+}
+
+#el-full-price .el-full-price-categories {
+  gap: var(--space-small);
+}
+
+#el-full-price .el-full-price-categories button {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--play-button-radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+#el-full-price .el-full-price-categories button[aria-pressed="false"]:hover {
+  background: var(--color-section);
+}
+
+#el-full-price .el-full-price-categories button[aria-pressed="true"] {
+  background: var(--brand-accent);
+  color: var(--color-on-action);
+}
+
+.el-playground-preview #el-full-price .el-full-price-result-title {
+  margin-bottom: var(--space-stack);
+  color: var(--color-ink);
+  font-size: clamp(23px, 2.2vw, 32px);
+  letter-spacing: var(--type-card-tracking);
+}
+
+#el-full-price .el-full-price-table {
+  --full-price-cell-inset: 0px;
+  border-radius: 0;
+  background: transparent;
+}
+
+#el-full-price .el-full-price-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-divider);
+  border-radius: 0;
+  background: var(--color-raised);
+  color: var(--color-text-muted);
+  font: 500 var(--type-meta)/1.3 var(--type-body);
+}
+
+#el-full-price .el-full-price-table tbody tr:not([class]) > :is(th, td) {
+  padding-block: 13px;
+}
+
+#el-full-price .el-full-price-table tbody tr:not([class]) > th {
+  padding-inline-end: var(--space-stack);
+  text-align: left;
+}
+
+#el-full-price .el-full-price-table tbody td {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#el-full-price .el-full-price-table .el-full-price-category th {
+  padding-block: 22px 10px;
+  border-top: 0;
+  color: var(--color-ink);
+  font: 600 18px/1.25 var(--type-body);
+}
+
+#el-full-price .el-full-price-table .el-full-price-subcategory th {
+  padding-block: 12px 6px;
+  border-top: 0;
+  font: 500 var(--type-meta)/1.4 var(--type-body);
+}
+
+#el-full-price :is(.el-full-price-search, .el-full-price-categories button):focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: -2px;
+}
+
+@media (width <= 650px) {
+  #el-full-price .el-full-price-layout { gap: var(--space-stack); }
+  #el-full-price .el-full-price-amount-col { width: 100px; }
+}

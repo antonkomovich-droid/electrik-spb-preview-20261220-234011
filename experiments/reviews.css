@@ -1,0 +1,191 @@
+.el-reviews {
+  padding-block: 0 var(--space-section);
+  background: var(--color-raised);
+  color: var(--color-ink);
+  font-family: var(--type-body);
+}
+
+.el-reviews-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-panel-stack);
+  margin-bottom: var(--space-content);
+}
+
+#el-reviews-title {
+  max-width: none;
+  margin: 0;
+  color: var(--brand-accent);
+}
+
+.el-reviews-controls button {
+  background: var(--color-section);
+}
+
+.el-reviews-layout {
+  display: grid;
+  grid-template-columns: var(--section-columns);
+  gap: var(--section-column-gap);
+}
+
+.el-reviews-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-bottom: calc(var(--space-panel-stack) + 3px);
+  padding: clamp(16px, 1.7vw, 28px);
+  border-radius: var(--play-card-radius);
+  background: var(--brand-accent);
+  color: var(--brand-white);
+}
+
+.el-reviews-rating p {
+  margin: 0 0 var(--space-control);
+}
+
+.el-reviews-score {
+  color: inherit;
+  font: 500 clamp(62px, 6vw, 112px)/1 var(--oswald-display);
+}
+
+.el-review-stars {
+  color: var(--brand-accent);
+  line-height: 1.2;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+.el-reviews-rating .el-review-meta {
+  width: 100%;
+  border-top: 1px solid rgb(255 255 255 / 28%);
+  margin-top: auto;
+  padding-top: var(--space-stack);
+  margin-bottom: 0;
+  color: inherit;
+}
+
+.el-reviews-carousel {
+  grid-column: span 3;
+  min-width: 0;
+}
+
+.el-reviews-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--section-column-gap)) / 3);
+  gap: var(--section-column-gap);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.el-reviews-track:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+  border-radius: var(--play-card-radius);
+}
+
+.el-review-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: clamp(340px, 22vw, 420px);
+  padding: clamp(16px, 1.7vw, 28px);
+  border-radius: var(--play-card-radius);
+  background: var(--color-section);
+  scroll-snap-align: start;
+}
+
+.el-review-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-control);
+  margin-bottom: var(--space-stack);
+}
+
+.el-review-name {
+  margin: 0;
+  font: 600 var(--type-text)/1.3 var(--type-body);
+}
+
+.el-review-meta {
+  margin: 3px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
+}
+
+#reviews .el-review-card h3 {
+  margin: 0 0 var(--space-control);
+  font: 600 var(--type-text)/1.3 var(--type-body);
+}
+
+.el-review-text {
+  margin: 0 0 var(--space-panel-stack);
+  font: 400 var(--type-text)/var(--play-copy-line) var(--type-body);
+}
+
+.el-review-link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: baseline;
+  gap: var(--space-small);
+  margin-top: auto;
+  color: var(--brand-accent);
+  font: 500 var(--type-meta)/1.3 var(--type-body);
+  text-decoration: none;
+}
+
+.el-review-link[href]:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.el-reviews-progress span {
+  width: 33.333%;
+}
+
+@media (width <= 850px) {
+  .el-reviews-layout { grid-template-columns: minmax(0, 1fr); }
+  .el-reviews-rating { margin-bottom: 0; }
+  .el-reviews-carousel { grid-column: auto; }
+  .el-reviews-track { grid-auto-columns: calc((100% - var(--section-column-gap)) / 2); }
+}
+
+@media (width <= 600px) {
+  .el-reviews-heading {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .el-reviews-controls { margin-inline-start: auto; }
+  .el-reviews-track { grid-auto-columns: 90%; }
+}
+
+
+.el-review-card-footer {
+  margin-top: auto;
+  padding-top: var(--space-stack);
+  border-top: 1px solid var(--color-divider-subtle);
+}
+
+.el-reviews-score-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-stack);
+  width: 100%;
+}
+
+.el-reviews-quote {
+  flex: none;
+  width: clamp(32px, 3.2vw, 56px);
+  aspect-ratio: 1;
+  color: rgb(255 255 255 / 74%);
+}
