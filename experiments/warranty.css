@@ -141,20 +141,6 @@
   }
 }
 
-.el-work-act-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  margin: 0;
-}
-
-.el-work-act-fields :is(dt, dd) {
-  margin: 0;
-  padding-block: var(--space-stack);
-  border-top: 1px solid var(--color-divider-subtle);
-  overflow-wrap: anywhere;
-}
-
-.el-work-act-fields dt {
-  padding-inline-end: var(--space-stack);
-  font-weight: 500;
+.el-work-act .el-dialog-estimate-table td {
+  white-space: normal;
 }
