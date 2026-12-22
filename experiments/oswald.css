@@ -76,7 +76,7 @@
 }
 
 
-.el-oswald #services .el-content-services:not(#el-service-0) .el-content-photo {
+.el-oswald #services .el-content-services:not(#el-service-0, #el-service-1, #el-service-2) .el-content-photo {
   display: grid;
   place-items: center;
   border: 1px dashed var(--color-divider-inset);
@@ -84,7 +84,7 @@
   background: var(--color-raised);
 }
 
-.el-oswald #services .el-content-services:not(#el-service-0) .el-content-photo::before {
+.el-oswald #services .el-content-services:not(#el-service-0, #el-service-1, #el-service-2) .el-content-photo::before {
   content: "Фото услуги";
   padding-inline: var(--space-small);
   color: var(--color-text-muted);

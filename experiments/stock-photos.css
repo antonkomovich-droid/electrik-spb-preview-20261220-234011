@@ -124,3 +124,19 @@
   aspect-ratio: 1;
   background: var(--color-media);
 }
+
+#el-service-1 { --service-photo-grid: url("../assets/generated/services-outlets-grid.webp"); }
+#el-service-2 { --service-photo-grid: url("../assets/generated/services-lighting-grid.jpg"); }
+
+.el-playground-preview #services :is(#el-service-1, #el-service-2) .el-content-service > .el-content-photo {
+  border: 0;
+  background: var(--service-photo-grid) var(--service-photo-position, left top) / 200% 200% no-repeat;
+}
+
+.el-playground-preview #services :is(#el-service-1, #el-service-2) .el-content-service > .el-content-photo::before {
+  content: none;
+}
+
+:is(#el-service-1, #el-service-2) .el-content-service:nth-child(2) { --service-photo-position: right top; }
+:is(#el-service-1, #el-service-2) .el-content-service:nth-child(3) { --service-photo-position: left bottom; }
+:is(#el-service-1, #el-service-2) .el-content-service:nth-child(4) { --service-photo-position: right bottom; }

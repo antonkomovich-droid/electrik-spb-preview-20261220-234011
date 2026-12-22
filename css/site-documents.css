@@ -1,0 +1,79 @@
+.el-document-page {
+  --el-document-gutter: clamp(20px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-raised);
+  font: 1rem/1.6 Inter, sans-serif;
+}
+
+.el-document-wrap {
+  width: min(1440px, calc(100% - 2 * var(--el-document-gutter)));
+  margin-inline: auto;
+}
+
+.el-document-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.el-document-main {
+  flex: 1;
+}
+
+.el-document-bar img {
+  display: block;
+  width: clamp(108px, 12vw, 150px);
+  height: auto;
+}
+.el-document-content {
+  box-sizing: border-box;
+  flex: 1;
+  max-width: 52rem;
+  padding-block: clamp(40px, 7vw, 96px);
+}
+
+.el-document-content h1,
+.el-document-content h2 {
+  font-family: Oswald, "Arial Narrow", sans-serif;
+  font-weight: 500;
+}
+
+.el-document-content h1 {
+  margin: 0 0 24px;
+  color: var(--brand-accent);
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.el-document-content h2 {
+  margin: 32px 0 8px;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+}
+
+.el-document-content p { margin-block: 0; }
+
+.el-document-footer {
+  padding-block: clamp(24px, 4vw, 48px);
+  background: var(--color-section);
+}
+
+.el-document-footer p {
+  margin-block: 10px 0;
+  color: var(--color-text-muted);
+}
+
+.el-document-footer nav {
+  display: grid;
+  gap: 8px;
+}
+
+.el-document-footer a { color: var(--brand-accent); }
+.el-document-footer a:hover { text-decoration-thickness: 2px; }
+.el-document-footer [aria-current="page"] { font-weight: 600; }

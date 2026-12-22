@@ -1,0 +1,30 @@
+.el-playground-preview #hero .el-hero-nav > a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  justify-self: start;
+}
+
+.el-playground-preview #hero .el-hero-nav {
+  flex-wrap: wrap;
+  min-width: 0;
+  column-gap: clamp(10px, 1vw, 20px);
+}
+
+@media (width > 1050px) {
+  .el-playground-preview #hero .el-hero-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+.el-site-logo {
+  display: block;
+  width: clamp(108px, 9vw, 150px);
+  max-width: 100%;
+  height: auto;
+}
+
+.el-hero-brand .el-hero-logo-link {
+  display: block;
+  flex: none;
+}

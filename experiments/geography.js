@@ -1,5 +1,9 @@
 const geography = document.querySelector('#service-area');
 
+function openDistrictRequest(button) {
+  openRequest('Район выезда: ' + button.textContent.trim());
+}
+
 if (geography) {
   const map = geography.querySelector('.el-geography-svg');
   const panel = map.closest('figure');
@@ -110,9 +114,8 @@ if (geography) {
     for (const element of [entry.button, entry.district, entry.marker]) {
       element.addEventListener('click', () => {
         if (dialog.open || (element === entry.button && element.closest('#el-geography-districts'))) return;
-        const districtName = entry.button.textContent.trim();
         show(null);
-        openRequest('Район выезда: ' + districtName);
+        openDistrictRequest(entry.button);
       });
       element.addEventListener('pointerenter', () => show(entry));
       element.addEventListener('pointerleave', () => {

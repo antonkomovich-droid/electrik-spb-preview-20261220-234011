@@ -35,6 +35,8 @@
     setWidgetVisible?.(false);
     hovered = undefined;
     updateDistricts();
+    const button = buttons.find(button => button.dataset.district === id);
+    if (button) openDistrictRequest(button);
   }
 
   for (const button of buttons) {

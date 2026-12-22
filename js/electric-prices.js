@@ -74,7 +74,7 @@
       }
 
       let lastGroup = '';
-      for (const [, name, , amount, startingAt] of matches) {
+      for (const [, name, unit, amount, startingAt] of matches) {
         const match = name.match(/^(Установка, (?:накладной|встраиваемый) монтаж) — (.+)$/u);
         const group = match
           ? (match[1].includes('накладной') ? 'Накладной монтаж' : 'Встраиваемый монтаж')
@@ -93,7 +93,8 @@
         const nameText = match?.[2] ?? name;
         const label = cell('th', nameText[0].toLocaleUpperCase('ru') + nameText.slice(1));
         label.scope = 'row';
-        row.append(label, cell('td', formatPrice(amount, startingAt)));
+        const unitSuffix = unit === 'м²' ? ' / м²' : (/^пог\.\s*м/u.test(unit) ? ' / пог. м' : '');
+        row.append(label, cell('td', formatPrice(amount, startingAt) + unitSuffix));
         fragment.append(row);
       }
       count += matches.length;

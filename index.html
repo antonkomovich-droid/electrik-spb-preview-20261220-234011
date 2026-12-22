@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>КРАСТЕЛ — электрик в Санкт-Петербурге</title>
+    <title>Электрик по делу — электрик в Санкт-Петербурге</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="./fonts/fonts.css">
     <link rel="stylesheet" href="./experiments/cases-carousel.css?v=title-action">
@@ -14,56 +14,106 @@
     <link rel="stylesheet" href="./experiments/primary-actions.css?v=quiz-alternative">
     <link rel="stylesheet" href="./experiments/typography-01-saved.css" data-playground-project-css>
     <link rel="stylesheet" href="./experiments/krastel-palette.css?v=price-button-hover">
-    <link rel="stylesheet" href="./experiments/stock-photos.css?v=urgent-service-covers">
+    <link rel="stylesheet" href="./experiments/stock-photos.css?v=service-covers">
     <link rel="stylesheet" href="./experiments/diagnostics-compact.css">
     <link rel="stylesheet" href="./experiments/quiz-alternative.css?v=quiz-review">
     <link rel="stylesheet" href="./experiments/section-layout.css?v=oswald-static-buttons">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&amp;display=swap">
-    <link rel="stylesheet" href="./experiments/oswald.css?v=contact-h2">
+    <link rel="stylesheet" href="./experiments/oswald.css?v=service-covers">
+    <link rel="stylesheet" href="./css/site-header.css">
     <link rel="stylesheet" href="./experiments/team.css">
     <link rel="stylesheet" href="./experiments/warranty.css?v=photo-parallax">
     <link rel="stylesheet" href="./experiments/reviews.css?v=quote-divider">
     <link rel="stylesheet" href="./experiments/geography.css?v=district-scroll">
     <link rel="stylesheet" href="./experiments/geography-yandex.css?v=tall-panel">
     <link rel="stylesheet" href="./experiments/geography-split.css?v=map-pastel">
-    <script defer src="./experiments/geography.js?v=restore-5-7"></script>
+    <script defer src="./experiments/geography.js?v=district-request"></script>
     <script defer src="./experiments/geography-yandex-config.js"></script>
-    <script defer src="./experiments/geography-yandex.js?v=local-districts"></script>
+    <script defer src="./experiments/geography-yandex.js?v=district-request"></script>
       <link rel="stylesheet" href="./experiments/faq.css">
     <link rel="stylesheet" href="./experiments/final-contact.css?v=contact-style">
     <script defer src="./experiments/final-contact.js?v=contact-style"></script>
     <link rel="stylesheet" href="./experiments/site-footer-oswald.css?v=footer-reveal">
-    <script defer src="./experiments/site-footer.js?v=demo-details"></script>
     <script defer src="./experiments/site-footer-oswald.js?v=footer-reveal"></script>
     <style>
-      .el-site-footer--editorial nav a,
-      .el-playground-preview #hero .el-hero-nav > a {
+      .el-oswald .el-service-tab-count:not([hidden]) {
+        box-sizing: border-box;
+        display: inline-flex;
+        inline-size: 1.75em;
+        block-size: 1.75em;
+        align-items: center;
+        justify-content: center;
+        vertical-align: middle;
+        margin-inline-start: 0.35em;
+        padding-block-start: 1px;
+        border-radius: 50%;
+        background: color-mix(in srgb, currentColor 14%, transparent);
+        font-size: 0.8em;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+      }
+
+      #el-service-3 {
+        --service-photo-grid: url("./assets/generated/services-appliances-grid.jpg");
+        --service-photo-size: 300% 200%;
+      }
+
+      #el-service-4 { --service-photo-grid: url("./assets/generated/services-breakers-grid.jpg"); }
+      #el-service-5 { --service-photo-grid: url("./assets/generated/services-wiring-grid.jpg"); }
+
+      .el-oswald #services :is(#el-service-3, #el-service-4, #el-service-5) .el-content-service > .el-content-photo {
+        border: 0;
+        background: var(--service-photo-grid) var(--service-photo-position, left top) / var(--service-photo-size, 200% 200%) no-repeat;
+      }
+
+      .el-oswald #services :is(#el-service-3, #el-service-4, #el-service-5) .el-content-service > .el-content-photo::before {
+        content: none;
+      }
+
+      #el-service-3 .el-content-service:nth-child(2) { --service-photo-position: center top; }
+      #el-service-3 .el-content-service:nth-child(3),
+      :is(#el-service-4, #el-service-5) .el-content-service:nth-child(2) { --service-photo-position: right top; }
+
+      #el-service-3 .el-content-service:nth-child(4),
+      :is(#el-service-4, #el-service-5) .el-content-service:nth-child(3) { --service-photo-position: left bottom; }
+
+      #el-service-3 .el-content-service:nth-child(5) { --service-photo-position: center bottom; }
+      #el-service-3 .el-content-service:nth-child(6),
+      :is(#el-service-4, #el-service-5) .el-content-service:nth-child(4) { --service-photo-position: right bottom; }
+    </style>
+    <style>
+      .el-oswald :is(.el-dialog-consent, .el-quiz-consent) a {
+        color: inherit;
+        text-decoration: underline;
+      }
+
+      .el-site-footer--editorial nav a {
         display: block;
         width: fit-content;
         max-width: 100%;
         justify-self: start;
       }
-
-      .el-playground-preview #hero .el-hero-nav {
-        flex-wrap: wrap;
-        min-width: 0;
-        column-gap: clamp(10px, 1vw, 20px);
-      }
-      @media (width > 1050px) {
-        .el-playground-preview #hero .el-hero-header {
-          grid-template-columns: auto minmax(0, 1fr) auto;
-        }
-      }
     </style>
     <style>
-      .el-site-logo { display: block; width: clamp(108px, 9vw, 150px); max-width: 100%; height: auto; }
-      .el-hero-brand .el-site-logo { flex: none; }
       .el-site-footer-brand > a:has(.el-site-logo) { display: block; }
       .el-site-footer-brand .el-site-logo { width: clamp(115.2px, 9.6vw, 179.2px); }
     </style>
     <style>
+      @media (width > 760px) {
+        #warranty .el-warranty-panel {
+          min-height: clamp(568px, 39.33vw, 754px);
+        }
+      }
+
       #warranty .el-warranty-panel::before {
-        background-image: url("./assets/generated/warranty-electrical-report.jpg");
+        background-image: url("./assets/generated/warranty-work-act.jpg");
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        #warranty .el-warranty-panel::before {
+          inset-block: -90px;
+          transform: translateY(calc(var(--warranty-photo-shift, 0px) * 2.25));
+        }
       }
 
       #warranty .el-warranty-panel::after {
@@ -85,6 +135,46 @@
         }
       }
     </style>
+    <style>
+      .el-oswald :is(#cases-carousel, .el-dialog-case) .el-content-photo[data-stock-photo="case-distribution-board"] {
+        background-image: url("./assets/cases/distribution-board.jpg");
+      }
+
+      .el-oswald :is(#cases-carousel, .el-dialog-case) .el-content-photo[data-stock-photo="case-panel-repair"] {
+        background-image: url("./assets/cases/panel-repair.jpg");
+      }
+
+      .el-oswald :is(#cases-carousel, .el-dialog-case) .el-content-photo[data-stock-photo="case-junction-box"] {
+        background-image: url("./assets/cases/junction-box.jpg");
+      }
+
+      .el-oswald :is(#cases-carousel, .el-dialog-case) .el-content-photo[data-stock-photo="case-breaker-replacement"] {
+        background-image: url("./assets/cases/breaker-replacement.jpg");
+      }
+
+      .el-oswald :is(#cases-carousel, .el-dialog-case) .el-content-photo[data-stock-photo="case-board-connection"] {
+        background-image: url("./assets/cases/board-connection.jpg");
+      }
+
+      .el-oswald :is(#el-case-0, #el-case-1, #el-case-2, #el-case-3, #el-case-4) .el-content-gallery :is([data-stock-photo="case-distribution-board"], [data-stock-photo="case-panel-repair"], [data-stock-photo="case-junction-box"], [data-stock-photo="case-breaker-replacement"], [data-stock-photo="case-board-connection"]) {
+        aspect-ratio: 4 / 3;
+        background-size: contain;
+      }
+    </style>
+    <style>
+      .el-team-photo--portrait { overflow: hidden; }
+      .el-team-photo--portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.14);
+        transform-origin: 41% 24%;
+      }
+      .el-team-photo--second img { object-position: 50% 25%; transform-origin: 54% 25%; }
+      .el-team-photo--third img { object-position: center; transform-origin: 51% 24%; }
+      .el-team-photo--portrait .el-team-experience { z-index: 1; }
+    </style>
   </head>
   <body class="el-wf-page typography-01 el-playground-preview el-oswald">
     <main aria-label="Услуги электрика">
@@ -92,11 +182,11 @@
         <div class="el-wf-hero-art" aria-hidden="true"></div>
         <div class="el-wf-wrap">
           <header class="el-hero-header">
-            <div class="el-hero-brand"><img class="el-site-logo" src="./assets/icons/electrician-logo.svg" alt="Электрик по делу" width="150" height="50"><span class="el-hero-brand-caption">Услуги электрика в СПб</span></div>
+            <div class="el-hero-brand"><a class="el-hero-logo-link" href="#hero" aria-label="Электрик по делу — на первый экран"><img class="el-site-logo" src="./assets/icons/electrician-logo.svg" alt="Электрик по делу" width="150" height="50"></a><span class="el-hero-brand-caption">Санкт-Петербург<br>и Ленинградская область</span></div>
             <nav class="el-hero-nav" aria-label="Навигация по странице">
               <a href="#services"><span class="el-menu-flip"><span class="el-menu-flip-text">Услуги<span aria-hidden="true">Услуги</span></span></span></a>
               <a href="#prices-alternative"><span class="el-menu-flip"><span class="el-menu-flip-text">Цены<span aria-hidden="true">Цены</span></span></span></a>
-              <span aria-disabled="true">Кейсы</span>
+              <a href="#cases-carousel"><span class="el-menu-flip"><span class="el-menu-flip-text">Кейсы<span aria-hidden="true">Кейсы</span></span></span></a>
               <a href="#team"><span class="el-menu-flip"><span class="el-menu-flip-text">Мастера<span aria-hidden="true">Мастера</span></span></span></a>
               <a href="#warranty"><span class="el-menu-flip"><span class="el-menu-flip-text">Гарантия<span aria-hidden="true">Гарантия</span></span></span></a>
               <a href="#reviews"><span class="el-menu-flip"><span class="el-menu-flip-text">Отзывы<span aria-hidden="true">Отзывы</span></span></span></a>
@@ -121,7 +211,7 @@
             <ul class="el-hero-principles" aria-label="Принципы работы">
               <li><span class="el-hero-note-dots" aria-hidden="true"><span class="el-hero-note-dot-filled"></span><span></span><span></span></span><strong>Объясним причину неполадки</strong><span>По результатам осмотра.</span></li>
               <li><span class="el-hero-note-dots" aria-hidden="true"><span class="el-hero-note-dot-filled"></span><span class="el-hero-note-dot-filled"></span><span></span></span><strong>Согласуем объём и стоимость</strong><span>До начала работ.</span></li>
-              <li><span class="el-hero-note-dots" aria-hidden="true"><span class="el-hero-note-dot-filled"></span><span class="el-hero-note-dot-filled"></span><span class="el-hero-note-dot-filled"></span></span><strong>Покажем проверку результата</strong><span>После ремонта или монтажа.</span></li>
+              <li><span class="el-hero-note-dots" aria-hidden="true"><span class="el-hero-note-dot-filled"></span><span class="el-hero-note-dot-filled"></span><span class="el-hero-note-dot-filled"></span></span><strong>Проверим результат</strong><span><b>Вместе с вами</b> после ремонта или монтажа.</span></li>
             </ul>
           </div>
         </div>
@@ -132,12 +222,12 @@
           <h2 id="el-services-title">С чем нужна помощь?</h2>
           <p>Выберите направление, отметьте нужные услуги — они попадут в заявку.</p>
           <div class="el-content-tabs" aria-label="Направления услуг">
-              <button type="button" class="el-content-tab" data-service-group="0" aria-controls="el-service-0" aria-pressed="true">Срочные обращения</button>
-              <button type="button" class="el-content-tab" data-service-group="1" aria-controls="el-service-1" aria-pressed="false">Розетки и выключатели</button>
-              <button type="button" class="el-content-tab" data-service-group="2" aria-controls="el-service-2" aria-pressed="false">Светильники</button>
-              <button type="button" class="el-content-tab" data-service-group="3" aria-controls="el-service-3" aria-pressed="false">Подключение техники</button>
-              <button type="button" class="el-content-tab" data-service-group="4" aria-controls="el-service-4" aria-pressed="false">Автоматы и щит</button>
-              <button type="button" class="el-content-tab" data-service-group="5" aria-controls="el-service-5" aria-pressed="false">Проводка и отдельные линии</button>
+              <button type="button" class="el-content-tab" data-service-group="0" aria-controls="el-service-0" aria-pressed="true">Срочные обращения <span class="el-service-tab-count" data-service-tab-count hidden></span></button>
+              <button type="button" class="el-content-tab" data-service-group="1" aria-controls="el-service-1" aria-pressed="false">Розетки и выключатели <span class="el-service-tab-count" data-service-tab-count hidden></span></button>
+              <button type="button" class="el-content-tab" data-service-group="2" aria-controls="el-service-2" aria-pressed="false">Светильники <span class="el-service-tab-count" data-service-tab-count hidden></span></button>
+              <button type="button" class="el-content-tab" data-service-group="3" aria-controls="el-service-3" aria-pressed="false">Подключение техники <span class="el-service-tab-count" data-service-tab-count hidden></span></button>
+              <button type="button" class="el-content-tab" data-service-group="4" aria-controls="el-service-4" aria-pressed="false">Автоматы и щит <span class="el-service-tab-count" data-service-tab-count hidden></span></button>
+              <button type="button" class="el-content-tab" data-service-group="5" aria-controls="el-service-5" aria-pressed="false">Проводка и отдельные линии <span class="el-service-tab-count" data-service-tab-count hidden></span></button>
           </div>
           <div data-service-list>
             <div class="el-content-services" id="el-service-0">
@@ -145,25 +235,25 @@
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="panel"></div>
                 <label><input type="checkbox" name="el-service" value="Нет света в одной комнате"> Нет света в одной комнате</label>
                 <p>поиск причины и восстановление</p>
-                <p class="el-content-service-price">от 1 200 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="panel-work"></div>
                 <label><input type="checkbox" name="el-service" value="Выбивает автомат/УЗО"> Выбивает автомат/УЗО</label>
                 <p>выявление перегрузки или утечки</p>
-                <p class="el-content-service-price">от 1 400 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="outlet"></div>
                 <label><input type="checkbox" name="el-service" value="Греется или сгорела розетка"> Греется или сгорела розетка</label>
                 <p>срочный осмотр узла</p>
-                <p class="el-content-service-price">от 1 200 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="wiring"></div>
                 <label><input type="checkbox" name="el-service" value="Поиск обрыва/замыкания"> Поиск обрыва/замыкания</label>
                 <p>приборная диагностика</p>
-                <p class="el-content-service-price">от 1 500 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
             </div>
             <div class="el-content-services" id="el-service-1" hidden>
@@ -171,25 +261,25 @@
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="outlet"></div>
                 <label><input type="checkbox" name="el-service" value="Установка розетки"> Установка розетки</label>
                 <p>накладная или встраиваемая</p>
-                <p class="el-content-service-price">от 450 ₽</p>
+                <p class="el-content-service-price" data-price-codes="4.88 4.89 4.98 4.99">от 253 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="switch"></div>
                 <label><input type="checkbox" name="el-service" value="Установка выключателя (1–3 клавиши)"> Установка выключателя (1–3 клавиши)</label>
                 <p>механизм отдельно</p>
-                <p class="el-content-service-price">от 500 ₽</p>
+                <p class="el-content-service-price" data-price-codes="4.90 4.91 4.92 4.100 4.101 4.102">от 253 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="outlet"></div>
                 <label><input type="checkbox" name="el-service" value="Перенос розетки"> Перенос розетки</label>
                 <p>кабель и штробление отдельно</p>
-                <p class="el-content-service-price">от 900 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="wiring"></div>
                 <label><input type="checkbox" name="el-service" value="Установка новой точки"> Установка новой точки</label>
                 <p>по смете</p>
-                <p class="el-content-service-price">от 800 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
             </div>
             <div class="el-content-services" id="el-service-2" hidden>
@@ -197,56 +287,56 @@
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="lighting"></div>
                 <label><input type="checkbox" name="el-service" value="Повесить люстру"> Повесить люстру</label>
                 <p>зависит от крепления и высоты</p>
-                <p class="el-content-service-price">от 1 300 ₽</p>
+                <p class="el-content-service-price" data-price-codes="4.75 4.76 4.77 4.78 4.79 4.80">от 486 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="lighting"></div>
                 <label><input type="checkbox" name="el-service" value="Установить бра"> Установить бра</label>
-                <p class="el-content-service-price">от 950 ₽</p>
+                <p class="el-content-service-price" data-price-codes="4.70">875 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="lighting"></div>
                 <label><input type="checkbox" name="el-service" value="Точечные/накладные светильники"> Точечные/накладные светильники</label>
                 <p>за штуку</p>
-                <p class="el-content-service-price">от 650 ₽</p>
+                <p class="el-content-service-price" data-price-codes="4.71 4.72 4.73">от 958 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="panel"></div>
                 <label><input type="checkbox" name="el-service" value="Замена блока питания/драйвера"> Замена блока питания/драйвера</label>
-                <p class="el-content-service-price">от 1 100 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
             </div>
             <div class="el-content-services" id="el-service-3" hidden>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="cooktop"></div>
                 <label><input type="checkbox" name="el-service" value="Электроплита"> Электроплита</label>
-                <p class="el-content-service-price">от 2 100 ₽</p>
+                <p class="el-content-service-price" data-price-codes="6.21">3 653 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="cooktop"></div>
                 <label><input type="checkbox" name="el-service" value="Варочная панель"> Варочная панель</label>
                 <p>к готовой линии</p>
-                <p class="el-content-service-price">от 1 900 ₽</p>
+                <p class="el-content-service-price" data-price-codes="6.15 6.16 6.17 6.18 6.19">от 793 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="kitchen"></div>
                 <label><input type="checkbox" name="el-service" value="Духовой шкаф"> Духовой шкаф</label>
-                <p class="el-content-service-price">от 2 300 ₽</p>
+                <p class="el-content-service-price" data-price-codes="6.20">2 149 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="kitchen"></div>
                 <label><input type="checkbox" name="el-service" value="Стиральная или сушильная машина"> Стиральная или сушильная машина</label>
-                <p class="el-content-service-price">от 2 500 ₽</p>
+                <p class="el-content-service-price" data-price-codes="6.1 6.2 6.3 6.4 6.5 6.6 6.7 6.8">от 693 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="kitchen"></div>
                 <label><input type="checkbox" name="el-service" value="Посудомоечная машина"> Посудомоечная машина</label>
-                <p class="el-content-service-price">от 2 700 ₽</p>
+                <p class="el-content-service-price" data-price-codes="6.9 6.10 6.11 6.12 6.13 6.14">от 1 093 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="kitchen"></div>
                 <label><input type="checkbox" name="el-service" value="Вытяжка"> Вытяжка</label>
-                <p class="el-content-service-price">от 1 800 ₽</p>
+                <p class="el-content-service-price" data-price-codes="6.30 6.31 6.32 6.33">от 1 493 ₽</p>
               </article>
             </div>
             <div class="el-content-services" id="el-service-4" hidden>
@@ -254,24 +344,24 @@
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="panel"></div>
                 <label><input type="checkbox" name="el-service" value="Установка автоматического выключателя"> Установка автоматического выключателя</label>
                 <p>аппарат отдельно</p>
-                <p class="el-content-service-price">от 750 ₽</p>
+                <p class="el-content-service-price" data-price-codes="4.130 4.131 4.132 4.133 4.134 4.135 4.136 4.137 4.138">от 793 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="panel-work"></div>
                 <label><input type="checkbox" name="el-service" value="УЗО / дифавтомат"> УЗО / дифавтомат</label>
                 <p>при наличии места</p>
-                <p class="el-content-service-price">от 1 100 ₽</p>
+                <p class="el-content-service-price" data-price-codes="4.139 4.140 4.141 4.142 4.143 4.144">от 1 317 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="panel"></div>
                 <label><input type="checkbox" name="el-service" value="Сборка/переборка щита"> Сборка/переборка щита</label>
                 <p>по смете</p>
-                <p class="el-content-service-price">от 2 800 ₽</p>
+                <p class="el-content-service-price" data-price-codes="4.125 4.126 4.127 4.128 4.129">от 4 593 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="panel-work"></div>
                 <label><input type="checkbox" name="el-service" value="Замена вводного автомата"> Замена вводного автомата</label>
-                <p class="el-content-service-price">от 3 500 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
             </div>
             <div class="el-content-services" id="el-service-5" hidden>
@@ -279,25 +369,25 @@
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="wiring"></div>
                 <label><input type="checkbox" name="el-service" value="Отдельная линия от щита"> Отдельная линия от щита</label>
                 <p>по смете</p>
-                <p class="el-content-service-price">от 1 600 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="wiring"></div>
                 <label><input type="checkbox" name="el-service" value="Штробление под кабель"> Штробление под кабель</label>
-                <p>с пылеудалением</p>
-                <p class="el-content-service-price">от 2 400 ₽</p>
+                <p>с пылеудалением, цена за пог. м</p>
+                <p class="el-content-service-price" data-price-codes="4.215 4.216 4.217 4.218">от 1 019 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="panel"></div>
                 <label><input type="checkbox" name="el-service" value="Прокладка кабеля"> Прокладка кабеля</label>
-                <p>способ прокладки и единицу расчёта уточняем</p>
-                <p class="el-content-service-price">от 2 900 ₽</p>
+                <p>цена за пог. м, зависит от способа прокладки</p>
+                <p class="el-content-service-price" data-price-codes="4.194 4.195 4.196 4.197 4.198 4.199">от 237 ₽</p>
               </article>
               <article class="el-content-service">
                 <div class="el-content-photo" aria-hidden="true" data-stock-photo="outlet"></div>
                 <label><input type="checkbox" name="el-service" value="Разводка в комнате/на кухне"> Разводка в комнате/на кухне</label>
                 <p>по смете</p>
-                <p class="el-content-service-price">от 1 800 ₽</p>
+                <p class="el-content-service-price">По смете</p>
               </article>
             </div>
           </div>
@@ -319,16 +409,16 @@
             <table class="el-price-alt-list" aria-labelledby="el-prices-alternative-title">
               <thead><tr><th scope="col">Наименование услуги</th><th scope="col">Ед. изм.</th><th scope="col">Стоимость</th></tr></thead>
               <tbody>
-                  <tr><th scope="row"><strong>Установка розетки</strong><small>накладная или встраиваемая</small></th><td class="el-price-alt-unit">шт.</td><td><strong>от 450 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Установка выключателя</strong><small>накладной или встраиваемый, 1–3 клавиши</small></th><td class="el-price-alt-unit">шт.</td><td><strong>от 500 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Установка люстры</strong><small>по типу и размеру люстры, сборка и крепёж отдельными позициями</small></th><td class="el-price-alt-unit">шт.</td><td><strong>от 1 300 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Монтаж светильника</strong><small>потолочный или точечный, в зависимости от модели</small></th><td class="el-price-alt-unit">шт.</td><td><strong>от 650 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Установка автоматического выключателя</strong><small>по номиналу и числу полюсов</small></th><td class="el-price-alt-unit">шт.</td><td><strong>от 750 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Установка УЗО или дифавтомата</strong><small>по типу и номиналу</small></th><td class="el-price-alt-unit">шт.</td><td><strong>от 1 100 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Установка варочной панели или электроплиты</strong><small>варочная панель от 1 конфорки или отдельностоящая плита, без доработки коммуникаций</small></th><td class="el-price-alt-unit">шт.</td><td><strong>от 1 900 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Монтаж подрозетника или распаечной коробки</strong><small>от накладного монтажа, для стен цена зависит от материала</small></th><td class="el-price-alt-unit">шт.</td><td><strong>от 550 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Прокладка кабеля</strong><small>способ прокладки и единицу расчёта уточняем</small></th><td class="el-price-alt-unit">—</td><td><strong>от 200 ₽</strong></td></tr>
-                  <tr><th scope="row"><strong>Поиск неисправности</strong><small>стоимость приборной диагностики согласуем заранее</small></th><td class="el-price-alt-unit">—</td><td><strong>от 1 200 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Установка розетки</strong><small>накладная или встраиваемая</small></th><td class="el-price-alt-unit">шт.</td><td><strong data-price-codes="4.88 4.89 4.98 4.99">от 253 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Установка выключателя</strong><small>накладной или встраиваемый, 1–3 клавиши</small></th><td class="el-price-alt-unit">шт.</td><td><strong data-price-codes="4.90 4.91 4.92 4.100 4.101 4.102">от 253 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Установка люстры</strong><small>по типу и размеру люстры, сборка и крепёж отдельными позициями</small></th><td class="el-price-alt-unit">шт.</td><td><strong data-price-codes="4.75 4.76 4.77 4.78 4.79 4.80">от 486 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Монтаж светильника</strong><small>потолочный или точечный, в зависимости от модели</small></th><td class="el-price-alt-unit">шт.</td><td><strong data-price-codes="4.71 4.72 4.73">от 958 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Установка автоматического выключателя</strong><small>по номиналу и числу полюсов</small></th><td class="el-price-alt-unit">шт.</td><td><strong data-price-codes="4.130 4.131 4.132 4.133 4.134 4.135 4.136 4.137 4.138">от 793 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Установка УЗО или дифавтомата</strong><small>по типу и номиналу</small></th><td class="el-price-alt-unit">шт.</td><td><strong data-price-codes="4.139 4.140 4.141 4.142 4.143 4.144">от 1 317 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Установка варочной панели или электроплиты</strong><small>варочная панель от 1 конфорки или отдельностоящая плита, без доработки коммуникаций</small></th><td class="el-price-alt-unit">шт.</td><td><strong data-price-codes="6.15 6.16 6.17 6.18 6.19 6.21">от 793 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Монтаж подрозетника или распаечной коробки</strong><small>от накладного монтажа, для стен цена зависит от материала</small></th><td class="el-price-alt-unit">шт.</td><td><strong data-price-codes="4.207 4.208 4.209 4.210">от 553 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Прокладка кабеля</strong><small>цена за пог. м, зависит от способа прокладки</small></th><td class="el-price-alt-unit">пог. м</td><td><strong data-price-codes="4.194 4.195 4.196 4.197 4.198 4.199">от 237 ₽</strong></td></tr>
+                  <tr><th scope="row"><strong>Поиск неисправности</strong><small>стоимость приборной диагностики согласуем заранее</small></th><td class="el-price-alt-unit">—</td><td><strong>По смете</strong></td></tr>
               </tbody>
               <tfoot>
                 <tr><td colspan="3"><button type="button" class="el-content-button el-full-price-button" data-open-dialog="el-full-price">Посмотреть полный прайс-лист</button></td></tr>
@@ -423,7 +513,7 @@
             <div class="el-works-display" id="el-work-display">
               <article class="el-work-card" aria-labelledby="el-case-0-heading">
                 <fieldset class="el-work-gallery">
-                  <legend class="el-work-visually-hidden">Фотографии кейса «Пропал свет в одной комнате»</legend>
+                  <legend class="el-work-visually-hidden">Фотографии кейса «Сборка и подключение распределительного щита»</legend>
                   <div class="el-work-photo-stage">
                     <div class="el-work-preview" aria-hidden="true"></div>
                     <div class="el-work-photo-nav">
@@ -433,17 +523,17 @@
                   </div>
                 </fieldset>
                 <header class="el-work-header">
-                  <h3 id="el-case-0-heading">Пропал свет в одной комнате</h3>
-                  <p class="el-work-meta">Приморский · 1,5 часа</p>
+                  <h3 id="el-case-0-heading">Сборка и подключение распределительного щита</h3>
+                  <p class="el-work-meta">Выборгский район · 6 часов</p>
                 </header>
                 <footer class="el-work-actions">
-                  <p class="el-work-price">3 200 ₽</p>
+                  <p class="el-work-price">21 500 ₽</p>
                   <button type="button" class="el-content-button el-work-details el-primary-action" data-open-dialog="el-case-0" aria-haspopup="dialog">Подробнее</button>
                 </footer>
               </article>
               <article class="el-work-card" aria-labelledby="el-case-1-heading">
                 <fieldset class="el-work-gallery">
-                  <legend class="el-work-visually-hidden">Фотографии кейса «Нагревалась розетка на кухне»</legend>
+                  <legend class="el-work-visually-hidden">Фотографии кейса «Ремонт распределительного щита»</legend>
                   <div class="el-work-photo-stage">
                     <div class="el-work-preview" aria-hidden="true"></div>
                     <div class="el-work-photo-nav">
@@ -453,17 +543,17 @@
                   </div>
                 </fieldset>
                 <header class="el-work-header">
-                  <h3 id="el-case-1-heading">Нагревалась розетка на кухне</h3>
-                  <p class="el-work-meta">Московский · 1 час</p>
+                  <h3 id="el-case-1-heading">Ремонт распределительного щита</h3>
+                  <p class="el-work-meta">Калининский район · 1,5 часа</p>
                 </header>
                 <footer class="el-work-actions">
-                  <p class="el-work-price">2 100 ₽</p>
+                  <p class="el-work-price">3 500 ₽</p>
                   <button type="button" class="el-content-button el-work-details el-primary-action" data-open-dialog="el-case-1" aria-haspopup="dialog">Подробнее</button>
                 </footer>
               </article>
               <article class="el-work-card" aria-labelledby="el-case-2-heading">
                 <fieldset class="el-work-gallery">
-                  <legend class="el-work-visually-hidden">Фотографии кейса «Подключение варочной панели»</legend>
+                  <legend class="el-work-visually-hidden">Фотографии кейса «Устранение неисправности в распределительной коробке»</legend>
                   <div class="el-work-photo-stage">
                     <div class="el-work-preview" aria-hidden="true"></div>
                     <div class="el-work-photo-nav">
@@ -473,17 +563,17 @@
                   </div>
                 </fieldset>
                 <header class="el-work-header">
-                  <h3 id="el-case-2-heading">Подключение варочной панели</h3>
-                  <p class="el-work-meta">Невский · 1,5 часа</p>
+                  <h3 id="el-case-2-heading">Устранение неисправности в распределительной коробке</h3>
+                  <p class="el-work-meta">Невский район · 2 часа</p>
                 </header>
                 <footer class="el-work-actions">
-                  <p class="el-work-price">2 800 ₽</p>
+                  <p class="el-work-price">4 000 ₽</p>
                   <button type="button" class="el-content-button el-work-details el-primary-action" data-open-dialog="el-case-2" aria-haspopup="dialog">Подробнее</button>
                 </footer>
               </article>
               <article class="el-work-card" aria-labelledby="el-case-3-heading">
                 <fieldset class="el-work-gallery">
-                  <legend class="el-work-visually-hidden">Фотографии кейса «Несколько мелких задач за один визит»</legend>
+                  <legend class="el-work-visually-hidden">Фотографии кейса «Замена автоматов в квартирном электрощите»</legend>
                   <div class="el-work-photo-stage">
                     <div class="el-work-preview" aria-hidden="true"></div>
                     <div class="el-work-photo-nav">
@@ -493,17 +583,17 @@
                   </div>
                 </fieldset>
                 <header class="el-work-header">
-                  <h3 id="el-case-3-heading">Несколько мелких задач за один визит</h3>
-                  <p class="el-work-meta">Калининский · 2,5 часа</p>
+                  <h3 id="el-case-3-heading">Замена автоматов в квартирном электрощите</h3>
+                  <p class="el-work-meta">Красногвардейский район · 3 часа</p>
                 </header>
                 <footer class="el-work-actions">
-                  <p class="el-work-price">4 500 ₽</p>
+                  <p class="el-work-price">8 000 ₽</p>
                   <button type="button" class="el-content-button el-work-details el-primary-action" data-open-dialog="el-case-3" aria-haspopup="dialog">Подробнее</button>
                 </footer>
               </article>
               <article class="el-work-card" aria-labelledby="el-case-4-heading">
                 <fieldset class="el-work-gallery">
-                  <legend class="el-work-visually-hidden">Фотографии кейса «Установили светильники в прихожей»</legend>
+                  <legend class="el-work-visually-hidden">Фотографии кейса «Восстановление повреждённого соединения в электрощите»</legend>
                   <div class="el-work-photo-stage">
                     <div class="el-work-preview" aria-hidden="true"></div>
                     <div class="el-work-photo-nav">
@@ -513,11 +603,11 @@
                   </div>
                 </fieldset>
                 <header class="el-work-header">
-                  <h3 id="el-case-4-heading">Установили светильники в прихожей</h3>
-                  <p class="el-work-meta">Фрунзенский · 1,5 часа</p>
+                  <h3 id="el-case-4-heading">Восстановление повреждённого соединения в электрощите</h3>
+                  <p class="el-work-meta">Московский район · 1,5 часа</p>
                 </header>
                 <footer class="el-work-actions">
-                  <p class="el-work-price">3 200 ₽</p>
+                  <p class="el-work-price">3 000 ₽</p>
                   <button type="button" class="el-content-button el-work-details el-primary-action" data-open-dialog="el-case-4" aria-haspopup="dialog">Подробнее</button>
                 </footer>
               </article>
@@ -565,7 +655,7 @@
           </div>
         </div>
       </section>
-      <section id="cases-carousel" class="el-case-carousel" aria-labelledby="el-case-carousel-title" hidden>
+      <section id="cases-carousel" class="el-case-carousel" data-featured-cases="5" aria-labelledby="el-case-carousel-title" hidden>
         <div class="el-wf-wrap">
           <div class="el-case-carousel-heading">
             <div><span class="el-section-label">Кейсы</span>
@@ -603,8 +693,8 @@
             </div>
             <div class="el-quiz-alternative-panel">
               <div class="el-quiz-alternative-copy">
-                <h3>Ответьте на 5 коротких вопросов, чтобы мы могли заранее подготовиться к выезду</h3>
-                <p>Уточним, какие работы нужны, что важно учесть на объекте и когда вам удобно принять мастера.</p>
+                <h3>Ответьте на 3 коротких вопроса</h3>
+                <p>Уточним, какие работы нужны, где и когда их выполнить.</p>
                 <button class="el-content-button el-primary-action" type="button" data-open-dialog="el-quiz-modal" aria-haspopup="dialog">Ответить на вопросы</button>
               </div>
               <div class="el-quiz-alternative-expert">
@@ -628,7 +718,8 @@
           </div>
           <div class="el-team-grid">
             <article class="el-team-card">
-              <div class="el-team-photo">
+              <div class="el-team-photo el-team-photo--portrait">
+                <img src="./assets/team/master-01%201.jpg" alt="Мастер на объекте" width="2304" height="1728" loading="lazy">
                 <span class="el-team-experience">12 лет опыта</span>
               </div>
               <div class="el-team-details">
@@ -638,7 +729,8 @@
               </div>
             </article>
             <article class="el-team-card">
-              <div class="el-team-photo">
+              <div class="el-team-photo el-team-photo--portrait el-team-photo--second">
+                <img src="./assets/team/Gemini_Generated_Image%20(3)%201.jpg" alt="Мастер на объекте" width="2304" height="1728" loading="lazy">
                 <span class="el-team-experience">8 лет опыта</span>
               </div>
               <div class="el-team-details">
@@ -648,7 +740,8 @@
               </div>
             </article>
             <article class="el-team-card">
-              <div class="el-team-photo">
+              <div class="el-team-photo el-team-photo--portrait el-team-photo--third">
+                <img src="./assets/team/master-03%201.jpg" alt="Мастер на объекте" width="2304" height="1728" loading="lazy">
                 <span class="el-team-experience">15 лет опыта</span>
               </div>
               <div class="el-team-details">
@@ -1041,7 +1134,7 @@
                 <p>Ежедневно с 9:00 до 21:00</p>
               </div>
             </div>
-            <form class="el-final-contact-form" method="post" data-contact-request data-endpoint="" data-consent-url="" data-agreement-url="" aria-labelledby="el-final-request-title">
+            <form class="el-final-contact-form" method="post" data-contact-request data-endpoint="" data-consent-url="./personal-data-consent.html" data-agreement-url="./user-agreement.html" aria-labelledby="el-final-request-title">
               <h3 id="el-final-request-title">Оставить заявку</h3>
               <label class="el-content-field">
                 <input type="tel" name="phone" autocomplete="tel" placeholder="Номер телефона *" aria-label="Номер телефона" required>
@@ -1061,7 +1154,7 @@
               <button class="el-content-button el-primary-action" type="submit" disabled>Отправить заявку</button>
               <label class="el-dialog-consent">
                 <input type="checkbox" name="consent" value="yes" required>
-                <span>Даю согласие на <a href="#el-final-contact-consent" data-contact-consent>обработку персональных данных</a> и принимаю <a href="#el-final-contact-consent" data-contact-agreement>пользовательское соглашение</a>.</span>
+                <span>Даю согласие на <a href="./personal-data-consent.html" target="_blank" rel="noopener" data-contact-consent>обработку персональных данных</a> и принимаю <a href="./user-agreement.html" target="_blank" rel="noopener" data-contact-agreement>пользовательское соглашение</a>.</span>
               </label>
               <p class="el-final-contact-status" role="status" aria-atomic="true"></p>
             </form>
@@ -1076,7 +1169,7 @@
         </dialog>
       </section>
     </main>
-    <footer class="el-site-footer el-site-footer--editorial" data-site-footer data-email="info@example.ru" data-privacy-url="">
+    <footer class="el-site-footer el-site-footer--editorial" data-site-footer data-email="info@example.ru" data-privacy-url="./personal-data-consent.html">
       <div class="el-wf-wrap">
         <div class="el-site-footer-grid">
           <div class="el-site-footer-brand">
@@ -1113,11 +1206,11 @@
             </div>
             <div class="el-site-footer-legal">
               <div class="el-site-footer-documents">
-                <a href="#el-final-contact-consent" data-footer-privacy><span class="el-menu-flip"><span class="el-menu-flip-text">Политика конфиденциальности<span aria-hidden="true">Политика конфиденциальности</span></span></span></a>
-                <a href="#el-final-contact-consent" data-footer-agreement><span class="el-menu-flip"><span class="el-menu-flip-text">Пользовательское соглашение<span aria-hidden="true">Пользовательское соглашение</span></span></span></a>
+                <a href="./personal-data-consent.html" data-footer-privacy><span class="el-menu-flip"><span class="el-menu-flip-text">Согласие на обработку данных<span aria-hidden="true">Согласие на обработку данных</span></span></span></a>
+                <a href="./user-agreement.html" data-footer-agreement><span class="el-menu-flip"><span class="el-menu-flip-text">Пользовательское соглашение<span aria-hidden="true">Пользовательское соглашение</span></span></span></a>
                 
               </div>
-              <p class="el-site-footer-credit"><img src="./assets/icons/dancecolor.svg" alt="Студия Dance Color"></p>
+              <p class="el-site-footer-credit"><a href="https://dancecolor.ru/" target="_blank" rel="noopener"><img src="./assets/icons/dancecolor.svg" alt="Студия Dance Color (откроется в новой вкладке)"></a></p>
             </div>
           </div>
         </div>
@@ -1134,13 +1227,13 @@
     <div class="el-quiz-workspace">
       <div class="el-quiz-body">
         <div class="el-quiz-progress">
-          <p data-quiz-position>Вопрос 1 из 5</p>
+          <p data-quiz-position>Вопрос 1 из 3</p>
           <p class="el-quiz-progress-complete">Все ответы собраны</p>
-          <progress max="5" value="0" aria-label="Заполнение квиза"></progress>
+          <progress max="3" value="0" aria-label="Заполнение квиза"></progress>
         </div>
-        <fieldset class="el-quiz-step el-quiz-step--tasks" aria-labelledby="modal-el-quiz-question-1" data-quiz-step>
-          <h3 id="modal-el-quiz-question-1" data-quiz-question tabindex="-1">Что нужно сделать?</h3>
-          <p class="el-quiz-hint">Можно выбрать несколько вариантов</p>
+        <fieldset class="el-quiz-step el-quiz-step--tasks" aria-labelledby="modal-el-quiz-question-1" data-quiz-step data-quiz-optional>
+          <h3 id="modal-el-quiz-question-1" data-quiz-question tabindex="-1">Что необходимо сделать?</h3>
+          <p class="el-quiz-hint">Можно выбрать несколько вариантов или пропустить вопрос.</p>
           <div class="el-quiz-options">
             <label>
               <input type="checkbox" name="el-quiz-0" value="Устранить неполадку">
@@ -1169,16 +1262,15 @@
           </div>
         </fieldset>
         <fieldset class="el-quiz-step el-quiz-step--place" aria-labelledby="modal-el-quiz-question-2" data-quiz-step hidden>
-          <h3 id="modal-el-quiz-question-2" data-quiz-question tabindex="-1">Где нужны работы?</h3>
+          <h3 id="modal-el-quiz-question-2" data-quiz-question tabindex="-1">Где необходимо выполнить работы?</h3>
           <div class="el-quiz-options">
-            <label><input type="radio" name="modal-el-quiz-1" value="Квартира"><span class="el-quiz-option-text">Квартира</span></label>
-            <label><input type="radio" name="modal-el-quiz-1" value="Частный дом"><span class="el-quiz-option-text">Частный дом</span></label>
-            <label><input type="radio" name="modal-el-quiz-1" value="Офис или коммерция"><span class="el-quiz-option-text">Офис или коммерция</span></label>
-            <label><input type="radio" name="modal-el-quiz-1" value="Другое"><span class="el-quiz-option-text">Другое</span></label>
+            <label><input type="radio" name="modal-el-quiz-1" value="Санкт-Петербург"><span class="el-quiz-option-text">Санкт-Петербург</span></label>
+            <label><input type="radio" name="modal-el-quiz-1" value="Ленинградская область"><span class="el-quiz-option-text">Ленинградская область</span></label>
+            <label><input type="radio" name="modal-el-quiz-1" value="Уточню в разговоре"><span class="el-quiz-option-text">Уточню в разговоре</span></label>
           </div>
         </fieldset>
         <fieldset class="el-quiz-step el-quiz-step--time" aria-labelledby="modal-el-quiz-question-3" data-quiz-step hidden>
-          <h3 id="modal-el-quiz-question-3" data-quiz-question tabindex="-1">Когда нужен мастер?</h3>
+          <h3 id="modal-el-quiz-question-3" data-quiz-question tabindex="-1">Когда необходимо выполнить работы?</h3>
           <div class="el-quiz-options">
             <label><input type="radio" name="modal-el-quiz-2" value="Как можно скорее"><span class="el-quiz-option-text">Как можно скорее</span></label>
             <label><input type="radio" name="modal-el-quiz-2" value="Сегодня или завтра"><span class="el-quiz-option-text">Сегодня или завтра</span></label>
@@ -1186,36 +1278,18 @@
             <label><input type="radio" name="modal-el-quiz-2" value="Пока планирую"><span class="el-quiz-option-text">Пока планирую</span></label>
           </div>
         </fieldset>
-        <fieldset class="el-quiz-step el-quiz-step--access" aria-labelledby="modal-el-quiz-question-4" data-quiz-step hidden>
-          <h3 id="modal-el-quiz-question-4" data-quiz-question tabindex="-1">Что важно учесть на объекте?</h3>
-          <p class="el-quiz-hint">Можно выбрать несколько вариантов</p>
-          <div class="el-quiz-options">
-            <label><input type="checkbox" name="el-quiz-3" value="Живём в квартире"><span class="el-quiz-option-text">Живём в квартире</span></label>
-            <label><input type="checkbox" name="el-quiz-3" value="Идёт ремонт"><span class="el-quiz-option-text">Идёт ремонт</span></label>
-            <label><input type="checkbox" name="el-quiz-3" value="Объект без отделки"><span class="el-quiz-option-text">Объект без отделки</span></label>
-            <label><input type="checkbox" name="el-quiz-3" value="Нужно максимально сохранить чистовую отделку"><span class="el-quiz-option-text">Нужно максимально сохранить чистовую отделку</span></label>
-            <label><input type="checkbox" name="el-quiz-3" value="Не знаю" data-unknown><span class="el-quiz-option-text">Не знаю</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="el-quiz-step el-quiz-step--area" aria-labelledby="modal-el-quiz-question-5" data-quiz-step hidden>
-          <h3 id="modal-el-quiz-question-5" data-quiz-question tabindex="-1">Где находится объект?</h3>
-          <div class="el-quiz-options">
-            <label><input type="radio" name="modal-el-quiz-4" value="Санкт-Петербург"><span class="el-quiz-option-text">Санкт-Петербург</span></label>
-            <label><input type="radio" name="modal-el-quiz-4" value="Пригород или Ленобласть"><span class="el-quiz-option-text">Пригород или Ленобласть</span></label>
-            <label><input type="radio" name="modal-el-quiz-4" value="Уточню в разговоре"><span class="el-quiz-option-text">Уточню в разговоре</span></label>
-          </div>
-        </fieldset>
         <div class="el-quiz-summary" data-quiz-summary hidden>
           <h3 id="el-quiz-summary-title" tabindex="-1">Оставьте контактные данные</h3>
-          <p class="el-quiz-hint">Укажите телефон, чтобы мы могли связаться с вами и обсудить выезд.</p>
           <form id="el-quiz-contact-form" class="el-quiz-contact" data-quiz-contact>
             <div class="el-quiz-contact-pair">
+              <label class="el-content-field"><input type="text" name="name" autocomplete="name" required aria-label="Имя" placeholder="Имя *"></label>
               <label class="el-content-field"><input type="tel" name="phone" autocomplete="tel" required aria-label="Телефон" placeholder="Телефон *"></label>
-              <label class="el-content-field"><input type="text" name="name" autocomplete="name" aria-label="Имя" placeholder="Имя"></label>
             </div>
-          <label class="el-content-field"><textarea name="comment" rows="2" aria-label="Комментарий" placeholder="Комментарий"></textarea></label>
-          <label class="el-content-field"><input type="text" name="model" aria-label="Модель оборудования" placeholder="Модель оборудования"></label>
-          <label class="el-quiz-consent"><input type="checkbox" required><span>Согласие с <span class="el-consent-document">политикой конфиденциальности</span> и <span class="el-consent-document">обработкой персональных данных</span></span></label>
+          <label class="el-content-field"><textarea name="comment" rows="2" aria-label="Комментарий по желанию" placeholder="Комментарий (по желанию)"></textarea></label>
+          <label class="el-quiz-consent">
+            <input type="checkbox" name="consent" value="yes" required>
+            <span>Даю согласие на <a href="./personal-data-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="./user-agreement.html" target="_blank" rel="noopener">пользовательское соглашение</a>.</span>
+          </label>
           </form>
         </div>
       </div>
@@ -1298,25 +1372,24 @@
         <button type="submit" aria-label="Закрыть окно" aria-describedby="el-case-title-0"></button>
       </form>
       <header class="el-dialog-head">
-        <h2 id="el-case-title-0">Пропал свет в одной комнате</h2>
-        <p>Приморский · 1,5 часа · Демонстрационный пример · Иллюстративные фото</p>
+        <h2 id="el-case-title-0">Сборка и подключение распределительного щита</h2>
+        <p>Выборгский район · 6 часов</p>
       </header>
       <div class="el-dialog-case-layout">
         <div class="el-dialog-case-main">
-          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo" data-stock-photo="case-room-power"></div><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div></div>
-          <section><h3>Причина и решение</h3><p>Нашли обрыв нуля в распредкоробке без вскрытия обоев по всей стене, восстановили соединение, проверили все точки под нагрузкой.</p></section>
-          <section><h3>Как проверили</h3><p>Проверили работу под нагрузкой.</p></section>
+          <div class="el-content-gallery"><div class="el-content-photo" data-stock-photo="case-distribution-board" role="img" aria-label="Собранный распределительный щит"></div></div>
+          <section><h3>Причина и решение</h3><p>Необходимо было собрать распределительный щит для подключения нескольких групп освещения, розеток и электрооборудования. Установили автоматические выключатели, подключили линии и распределили проводники по шинам.</p></section>
+          <section><h3>Как проверили</h3><p>Проверили электрические соединения, работу автоматических выключателей и подключённых линий.</p></section>
         </div>
         <aside class="el-dialog-breakdown">
           <h3>Стоимость работ</h3>
           <dl class="el-dialog-amounts">
               <div><dt>Выезд</dt><dd>0 ₽</dd></div>
-              <div><dt>Диагностика</dt><dd>1 000 ₽</dd></div>
-              <div><dt>Работа</dt><dd>1 800 ₽</dd></div>
-              <div><dt>Материалы</dt><dd>400 ₽</dd></div>
-              <div><dt>Итого</dt><dd>3 200 ₽</dd></div>
+              <div><dt>Диагностика</dt><dd>0 ₽</dd></div>
+              <div><dt>Работа</dt><dd>12 000 ₽</dd></div>
+              <div><dt>Материалы</dt><dd>9 500 ₽</dd></div>
+              <div><dt>Итого</dt><dd>21 500 ₽</dd></div>
           </dl>
-          <p><strong>Мастер</strong> — Алексей Петрович (пример)</p>
           <p>Материалы заказчика: нет.</p>
           <button type="button" class="el-content-button el-dialog-action el-primary-action" data-request-case>У меня похожая задача</button>
         </aside>
@@ -1327,25 +1400,24 @@
         <button type="submit" aria-label="Закрыть окно" aria-describedby="el-case-title-1"></button>
       </form>
       <header class="el-dialog-head">
-        <h2 id="el-case-title-1">Нагревалась розетка на кухне</h2>
-        <p>Московский · 1 час · Демонстрационный пример · Иллюстративные фото</p>
+        <h2 id="el-case-title-1">Ремонт распределительного щита</h2>
+        <p>Калининский район · 1,5 часа</p>
       </header>
       <div class="el-dialog-case-layout">
         <div class="el-dialog-case-main">
-          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo" data-stock-photo="case-kitchen-outlet"></div><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div></div>
-          <section><h3>Причина и решение</h3><p>Ослаб контакт и оплавился корпус механизма. Проверили жилу кабеля (запас длины позволил не менять линию), заменили механизм, проверили под нагрузкой.</p></section>
-          <section><h3>Как проверили</h3><p>Проверили работу под нагрузкой.</p></section>
+          <div class="el-content-gallery"><div class="el-content-photo" data-stock-photo="case-panel-repair" role="img" aria-label="Распределительный щит после ремонта"></div></div>
+          <section><h3>Причина и решение</h3><p>Заказчик обратился с проблемой периодического отключения электропитания. Провели диагностику распределительного щита, восстановили контактные соединения и устранили неисправность без полной замены оборудования.</p></section>
+          <section><h3>Как проверили</h3><p>Проверили напряжение на подключённых линиях и работу электросети под нагрузкой.</p></section>
         </div>
         <aside class="el-dialog-breakdown">
           <h3>Стоимость работ</h3>
           <dl class="el-dialog-amounts">
               <div><dt>Выезд</dt><dd>0 ₽</dd></div>
-              <div><dt>Диагностика</dt><dd>500 ₽</dd></div>
-              <div><dt>Работа</dt><dd>1 200 ₽</dd></div>
-              <div><dt>Материалы</dt><dd>400 ₽</dd></div>
-              <div><dt>Итого</dt><dd>2 100 ₽</dd></div>
+              <div><dt>Диагностика</dt><dd>1 000 ₽</dd></div>
+              <div><dt>Работа</dt><dd>2 200 ₽</dd></div>
+              <div><dt>Материалы</dt><dd>300 ₽</dd></div>
+              <div><dt>Итого</dt><dd>3 500 ₽</dd></div>
           </dl>
-          <p><strong>Мастер</strong> — Алексей Петрович (пример)</p>
           <p>Материалы заказчика: нет.</p>
           <button type="button" class="el-content-button el-dialog-action el-primary-action" data-request-case>У меня похожая задача</button>
         </aside>
@@ -1356,26 +1428,25 @@
         <button type="submit" aria-label="Закрыть окно" aria-describedby="el-case-title-2"></button>
       </form>
       <header class="el-dialog-head">
-        <h2 id="el-case-title-2">Подключение варочной панели</h2>
-        <p>Невский · 1,5 часа · Демонстрационный пример · Иллюстративные фото</p>
+        <h2 id="el-case-title-2">Устранение неисправности в распределительной коробке</h2>
+        <p>Невский район · 2 часа</p>
       </header>
       <div class="el-dialog-case-layout">
         <div class="el-dialog-case-main">
-          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo" data-stock-photo="case-cooktop-installation"></div><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div></div>
-          <section><h3>Причина и решение</h3><p>Проверили сечение кабеля и номинал автомата, собрали подключение по схеме производителя, провели пробный запуск конфорок.</p></section>
-          <section><h3>Как проверили</h3><p>Проверили работу под нагрузкой.</p></section>
+          <div class="el-content-gallery"><div class="el-content-photo" data-stock-photo="case-junction-box" role="img" aria-label="Распределительная коробка со следами перегрева"></div></div>
+          <section><h3>Причина и решение</h3><p>В распределительной коробке обнаружили следы перегрева контактных соединений и оплавленные клеммы. Заменили повреждённые соединители, восстановили соединения проводов и электропитание.</p></section>
+          <section><h3>Как проверили</h3><p>Проверили напряжение, работу подключённых линий и отсутствие перегрева соединений под нагрузкой.</p></section>
         </div>
         <aside class="el-dialog-breakdown">
           <h3>Стоимость работ</h3>
           <dl class="el-dialog-amounts">
               <div><dt>Выезд</dt><dd>0 ₽</dd></div>
-              <div><dt>Диагностика</dt><dd>0 ₽</dd></div>
+              <div><dt>Диагностика</dt><dd>1 000 ₽</dd></div>
               <div><dt>Работа</dt><dd>2 500 ₽</dd></div>
-              <div><dt>Материалы</dt><dd>300 ₽</dd></div>
-              <div><dt>Итого</dt><dd>2 800 ₽</dd></div>
+              <div><dt>Материалы</dt><dd>500 ₽</dd></div>
+              <div><dt>Итого</dt><dd>4 000 ₽</dd></div>
           </dl>
-          <p><strong>Мастер</strong> — Алексей Петрович (пример)</p>
-          <p>Материалы заказчика: варочная панель.</p>
+          <p>Материалы заказчика: нет.</p>
           <button type="button" class="el-content-button el-dialog-action el-primary-action" data-request-case>У меня похожая задача</button>
         </aside>
       </div>
@@ -1385,26 +1456,25 @@
         <button type="submit" aria-label="Закрыть окно" aria-describedby="el-case-title-3"></button>
       </form>
       <header class="el-dialog-head">
-        <h2 id="el-case-title-3">Несколько мелких задач за один визит</h2>
-        <p>Калининский · 2,5 часа · Демонстрационный пример · Иллюстративные фото</p>
+        <h2 id="el-case-title-3">Замена автоматов в квартирном электрощите</h2>
+        <p>Красногвардейский район · 3 часа</p>
       </header>
       <div class="el-dialog-case-layout">
         <div class="el-dialog-case-main">
-          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div></div>
-          <section><h3>Причина и решение</h3><p>Заменили 3 розетки и повесили 2 светильника по единой смете. Проверили крепления и работу каждой точки, убрали рабочее место.</p></section>
-          <section><h3>Как проверили</h3><p>Проверили работу под нагрузкой.</p></section>
+          <div class="el-content-gallery"><div class="el-content-photo" data-stock-photo="case-breaker-replacement" role="img" aria-label="Квартирный электрощит после замены автоматов"></div></div>
+          <section><h3>Причина и решение</h3><p>Потребовалось обновить защитное оборудование в существующем электрощите. Заменили автоматические выключатели, обновили соединения и подключили групповые линии. Корпус щита и электросчётчик сохранили.</p></section>
+          <section><h3>Как проверили</h3><p>Проверили контактные соединения, напряжение и работоспособность каждой подключённой линии.</p></section>
         </div>
         <aside class="el-dialog-breakdown">
           <h3>Стоимость работ</h3>
           <dl class="el-dialog-amounts">
               <div><dt>Выезд</dt><dd>0 ₽</dd></div>
-              <div><dt>Диагностика</dt><dd>0 ₽</dd></div>
-              <div><dt>Работа</dt><dd>4 000 ₽</dd></div>
-              <div><dt>Материалы</dt><dd>500 ₽</dd></div>
-              <div><dt>Итого</dt><dd>4 500 ₽</dd></div>
+              <div><dt>Диагностика</dt><dd>1 000 ₽</dd></div>
+              <div><dt>Работа</dt><dd>4 200 ₽</dd></div>
+              <div><dt>Материалы</dt><dd>2 800 ₽</dd></div>
+              <div><dt>Итого</dt><dd>8 000 ₽</dd></div>
           </dl>
-          <p><strong>Мастер</strong> — Алексей Петрович (пример)</p>
-          <p>Материалы заказчика: розетки и светильники.</p>
+          <p>Материалы заказчика: нет.</p>
           <button type="button" class="el-content-button el-dialog-action el-primary-action" data-request-case>У меня похожая задача</button>
         </aside>
       </div>
@@ -1414,25 +1484,24 @@
         <button type="submit" aria-label="Закрыть окно" aria-describedby="el-case-title-4"></button>
       </form>
       <header class="el-dialog-head">
-        <h2 id="el-case-title-4">Установили светильники в прихожей</h2>
-        <p>Фрунзенский · 1,5 часа · Демонстрационный пример · Иллюстративные фото</p>
+        <h2 id="el-case-title-4">Восстановление повреждённого соединения в электрощите</h2>
+        <p>Московский район · 1,5 часа</p>
       </header>
       <div class="el-dialog-case-layout">
         <div class="el-dialog-case-main">
-          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div></div>
-          <section><h3>Причина и решение</h3><p>Установили два светильника на подготовленные выводы и согласовали их расположение.</p></section>
-          <section><h3>Как проверили</h3><p>Убедились, что оба светильника включаются и надёжно закреплены.</p></section>
+          <div class="el-content-gallery"><div class="el-content-photo" data-stock-photo="case-board-connection" role="img" aria-label="Повреждённый проводник в электрощите"></div></div>
+          <section><h3>Причина и решение</h3><p>При диагностике электрощита обнаружили обгоревший проводник и повреждённую изоляцию. Устранили повреждённый участок проводника, восстановили контактное соединение и проверили состояние соседних подключений.</p></section>
+          <section><h3>Как проверили</h3><p>Проверили напряжение на линии и отсутствие перегрева соединения под нагрузкой.</p></section>
         </div>
         <aside class="el-dialog-breakdown">
           <h3>Стоимость работ</h3>
           <dl class="el-dialog-amounts">
               <div><dt>Выезд</dt><dd>0 ₽</dd></div>
-              <div><dt>Диагностика</dt><dd>0 ₽</dd></div>
-              <div><dt>Работа</dt><dd>2 800 ₽</dd></div>
-              <div><dt>Материалы</dt><dd>400 ₽</dd></div>
-              <div><dt>Итого</dt><dd>3 200 ₽</dd></div>
+              <div><dt>Диагностика</dt><dd>1 000 ₽</dd></div>
+              <div><dt>Работа</dt><dd>1 800 ₽</dd></div>
+              <div><dt>Материалы</dt><dd>200 ₽</dd></div>
+              <div><dt>Итого</dt><dd>3 000 ₽</dd></div>
           </dl>
-          <p><strong>Мастер</strong> — Алексей Петрович (пример)</p>
           <p>Светильники предоставил заказчик.</p>
           <button type="button" class="el-content-button el-dialog-action el-primary-action" data-request-case>У меня похожая задача</button>
         </aside>
@@ -1444,11 +1513,11 @@
       </form>
       <header class="el-dialog-head">
         <h2 id="el-case-title-5">Добавили розетки у рабочего стола</h2>
-        <p>Московский · 2 часа · Демонстрационный пример · Иллюстративные фото</p>
+        <p>Московский · 2 часа · Демонстрационный пример · Иллюстративное фото</p>
       </header>
       <div class="el-dialog-case-layout">
         <div class="el-dialog-case-main">
-          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div></div>
+          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo el-case-photo-placeholder"></div></div>
           <section><h3>Причина и решение</h3><p>Согласовали расположение и добавили две розетки рядом с рабочим столом.</p></section>
           <section><h3>Как проверили</h3><p>Проверили обе точки после установки.</p></section>
         </div>
@@ -1473,11 +1542,11 @@
       </form>
       <header class="el-dialog-head">
         <h2 id="el-case-title-6">Заменили выключатель в коридоре</h2>
-        <p>Выборгский · 1 час · Демонстрационный пример · Иллюстративные фото</p>
+        <p>Выборгский · 1 час · Демонстрационный пример · Иллюстративное фото</p>
       </header>
       <div class="el-dialog-case-layout">
         <div class="el-dialog-case-main">
-          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo el-case-photo-placeholder"></div><div class="el-content-photo el-case-photo-placeholder"></div></div>
+          <div class="el-content-gallery" aria-hidden="true"><div class="el-content-photo el-case-photo-placeholder"></div></div>
           <section><h3>Причина и решение</h3><p>После осмотра заменили выключатель в существующем месте.</p></section>
           <section><h3>Как проверили</h3><p>Проверили, что свет включается и выключается без перебоев.</p></section>
         </div>
@@ -1510,7 +1579,10 @@
           <label class="el-content-field"><input type="text" autocomplete="name" aria-label="Имя" placeholder="Имя"></label>
         </div>
         <label class="el-content-field"><textarea name="task" rows="3" aria-label="Что нужно сделать" placeholder="Что нужно сделать"></textarea></label>
-        <label class="el-dialog-consent"><input type="checkbox" required><span>Согласие с <span class="el-consent-document">политикой конфиденциальности</span> и <span class="el-consent-document">обработкой персональных данных</span></span></label>
+        <label class="el-dialog-consent">
+          <input type="checkbox" name="consent" value="yes" required>
+          <span>Даю согласие на <a href="./personal-data-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="./user-agreement.html" target="_blank" rel="noopener">пользовательское соглашение</a>.</span>
+        </label>
         <button type="submit" class="el-content-button el-dialog-action el-primary-action">Обсудить задачу и выезд</button>
         <p role="status"></p>
       </form>
@@ -1554,10 +1626,11 @@
     </details>
     <script defer src="./experiments/page-scroll.js?v=2"></script>
     <script defer src="./experiments/hero-photo-motion.js?v=16"></script>
-    <script defer src="./experiments/cases-carousel.js?v=repeat-three"></script>
-    <script defer src="./js/main.js?v=quiz-contact-only"></script>
-    <script defer src="./data/electric-prices.js?v=local-price"></script>
-    <script defer src="./js/electric-prices.js?v=local-price"></script>
+    <script defer src="./experiments/cases-carousel.js?v=four-cases"></script>
+    <script defer src="./experiments/site-footer.js?v=demo-details"></script>
+    <script defer src="./js/main.js?v=service-tab-counts"></script>
+    <script defer src="./data/electric-prices.js?v=current-catalog"></script>
+    <script defer src="./js/electric-prices.js?v=current-catalog"></script>
     <script defer src="./experiments/diagnostics-compact.js"></script>
     <script defer src="./experiments/typography-01-diagnostics.js?v=step-reveal"></script>
     <script defer src="./experiments/typography-01-cases-gallery.js?v=stock-photos"></script>

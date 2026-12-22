@@ -6,7 +6,8 @@
   const [previous, next] = section.querySelectorAll('[data-shift]');
   const fields = { meta: '.el-work-meta', name: 'h3' };
 
-  const featuredCases = Array.from(document.querySelectorAll('#cases .el-work-card')).slice(0, 3);
+  const featuredCount = Number(section.dataset.featuredCases) || 3;
+  const featuredCases = Array.from(document.querySelectorAll('#cases .el-work-card')).slice(0, featuredCount);
   for (const original of featuredCases) {
     const dialogId = original.querySelector('[data-open-dialog]').dataset.openDialog;
     const dialog = document.getElementById(dialogId);

@@ -93,6 +93,13 @@ const serviceCount = document.querySelector('[data-service-count]');
 const serviceRequestButton = document.querySelector('[data-request-services]');
 
 for (const tab of serviceTabs) {
+  const count = tab.querySelector('[data-service-tab-count]');
+  if (count) {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    count.textContent = panel.querySelectorAll('.el-content-service').length;
+    count.hidden = false;
+  }
+
   tab.addEventListener('click', () => {
     for (const candidate of serviceTabs) {
       const active = candidate === tab;
@@ -175,7 +182,8 @@ function initializeQuiz(quiz) {
   });
 
   quizNext.addEventListener('click', () => {
-    if (!quizSteps[currentStep].querySelector('input:checked')) {
+    const step = quizSteps[currentStep];
+    if (!step.hasAttribute('data-quiz-optional') && !step.querySelector('input:checked')) {
       quizStatus.textContent = 'Выберите ответ, чтобы продолжить.';
       return;
     }
