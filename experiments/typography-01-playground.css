@@ -289,7 +289,7 @@
   background: var(--color-hero);
 }
 
-.el-playground-preview .el-hero-header > :is(.el-hero-brand, .el-hero-nav, .el-hero-header-contact-group) {
+.el-playground-preview :is(.el-hero-header, .el-hero-menu-panel) > :is(.el-hero-brand, .el-hero-nav, .el-hero-header-contact-group) {
   min-height: 0;
   min-width: 0;
   align-items: center;
@@ -320,7 +320,7 @@
   opacity: .8;
 }
 
-.el-playground-preview .el-hero-header > .el-hero-header-contact-group {
+.el-playground-preview :is(.el-hero-header, .el-hero-menu-panel) > .el-hero-header-contact-group {
   grid-area: contact;
   display: flex;
   justify-content: flex-end;
@@ -983,7 +983,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .el-playground-preview .el-hero-header > :is(.el-hero-brand, .el-hero-nav, .el-hero-header-contact-group) {
+  .el-playground-preview :is(.el-hero-header, .el-hero-menu-panel) > :is(.el-hero-brand, .el-hero-nav, .el-hero-header-contact-group) {
     min-height: 0;
   }
 

@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="./fonts/fonts.css">
     <link rel="stylesheet" href="./experiments/cases-carousel.css?v=title-action">
-    <link rel="stylesheet" href="./experiments/typography-01-playground.css?v=hero-copy">
+    <link rel="stylesheet" href="./experiments/typography-01-playground.css?v=hero-menu">
     <link rel="stylesheet" href="./experiments/typography-01-cases-gallery.css?v=case-scroll">
     <link rel="stylesheet" href="./experiments/typography-01-price-alt.css?v=price-dialog-finish">
     <link rel="stylesheet" href="./experiments/typography-01-quiz.css?v=quiz-alternative">
@@ -257,7 +257,7 @@
       }
 
     </style>
-    <link rel="stylesheet" href="./css/adaptive.css">
+    <link rel="stylesheet" href="./css/adaptive.css?v=mobile-quiz">
   </head>
   <body class="el-wf-page typography-01 el-playground-preview el-oswald">
     <main aria-label="Услуги электрика">
@@ -266,23 +266,31 @@
         <div class="el-wf-wrap">
           <header class="el-hero-header">
             <div class="el-hero-brand"><a class="el-hero-logo-link" href="#hero" aria-label="Электрик по делу — на первый экран"><img class="el-site-logo" src="./assets/icons/electrician-logo.svg" alt="Электрик по делу" width="150" height="50"></a><span class="el-hero-brand-caption">Санкт-Петербург<br>и Ленинградская область</span></div>
-            <nav class="el-hero-nav" aria-label="Навигация по странице">
-              <a href="#services"><span class="el-menu-flip"><span class="el-menu-flip-text">Услуги<span aria-hidden="true">Услуги</span></span></span></a>
-              <a href="#prices-alternative"><span class="el-menu-flip"><span class="el-menu-flip-text">Цены<span aria-hidden="true">Цены</span></span></span></a>
-              <a href="#cases-carousel"><span class="el-menu-flip"><span class="el-menu-flip-text">Кейсы<span aria-hidden="true">Кейсы</span></span></span></a>
-              <a href="#team"><span class="el-menu-flip"><span class="el-menu-flip-text">Мастера<span aria-hidden="true">Мастера</span></span></span></a>
-              <a href="#warranty"><span class="el-menu-flip"><span class="el-menu-flip-text">Гарантия<span aria-hidden="true">Гарантия</span></span></span></a>
-              <a href="#reviews"><span class="el-menu-flip"><span class="el-menu-flip-text">Отзывы<span aria-hidden="true">Отзывы</span></span></span></a>
-              <a href="#service-area"><span class="el-menu-flip"><span class="el-menu-flip-text">География<span aria-hidden="true">География</span></span></span></a>
-              <a href="#faq"><span class="el-menu-flip"><span class="el-menu-flip-text">FAQ<span aria-hidden="true">FAQ</span></span></span></a>
-              <a href="#contact-request"><span class="el-menu-flip"><span class="el-menu-flip-text">Контакты<span aria-hidden="true">Контакты</span></span></span></a>
-            </nav>
-            <div class="el-hero-header-contact-group" id="contacts">
-              <div class="el-hero-contacts">
-                <span class="el-hero-phone">+7 (812) 509-58-30</span>
-                <span class="el-hero-hours">Ежедневно с 9:00 до 21:00</span>
+            <button class="el-hero-menu-toggle" type="button" aria-controls="el-hero-menu" aria-expanded="false" aria-label="Открыть меню">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path class="el-hero-menu-icon-open" d="M4 6h16M4 12h16M4 18h16"/>
+                <path class="el-hero-menu-icon-close" d="m6 6 12 12M18 6 6 18"/>
+              </svg>
+            </button>
+            <div class="el-hero-menu-panel" id="el-hero-menu">
+              <nav class="el-hero-nav" aria-label="Навигация по странице">
+                <a href="#services"><span class="el-menu-flip"><span class="el-menu-flip-text">Услуги<span aria-hidden="true">Услуги</span></span></span></a>
+                <a href="#prices-alternative"><span class="el-menu-flip"><span class="el-menu-flip-text">Цены<span aria-hidden="true">Цены</span></span></span></a>
+                <a href="#cases-carousel"><span class="el-menu-flip"><span class="el-menu-flip-text">Кейсы<span aria-hidden="true">Кейсы</span></span></span></a>
+                <a href="#team"><span class="el-menu-flip"><span class="el-menu-flip-text">Мастера<span aria-hidden="true">Мастера</span></span></span></a>
+                <a href="#warranty"><span class="el-menu-flip"><span class="el-menu-flip-text">Гарантия<span aria-hidden="true">Гарантия</span></span></span></a>
+                <a href="#reviews"><span class="el-menu-flip"><span class="el-menu-flip-text">Отзывы<span aria-hidden="true">Отзывы</span></span></span></a>
+                <a href="#service-area"><span class="el-menu-flip"><span class="el-menu-flip-text">География<span aria-hidden="true">География</span></span></span></a>
+                <a href="#faq"><span class="el-menu-flip"><span class="el-menu-flip-text">FAQ<span aria-hidden="true">FAQ</span></span></span></a>
+                <a href="#contact-request"><span class="el-menu-flip"><span class="el-menu-flip-text">Контакты<span aria-hidden="true">Контакты</span></span></span></a>
+              </nav>
+              <div class="el-hero-header-contact-group" id="contacts">
+                <div class="el-hero-contacts">
+                  <span class="el-hero-phone">+7 (812) 509-58-30</span>
+                  <span class="el-hero-hours">Ежедневно с 9:00 до 21:00</span>
+                </div>
+                <a class="el-hero-call el-primary-action" href="tel:+78125095830">Позвонить</a>
               </div>
-              <a class="el-hero-call el-primary-action" href="tel:+78125095830">Позвонить</a>
             </div>
           </header>
           <div class="el-wf-hero-content">
@@ -315,6 +323,7 @@
               <button type="button" class="el-content-tab" data-service-group="4" aria-controls="el-service-4" aria-pressed="false">Автоматы и щит <span class="el-service-tab-count" data-service-tab-count hidden></span></button>
               <button type="button" class="el-content-tab" data-service-group="5" aria-controls="el-service-5" aria-pressed="false">Проводка и отдельные линии <span class="el-service-tab-count" data-service-tab-count hidden></span></button>
           </div>
+          <div class="el-services-scroll-hint">Ещё категории <span aria-hidden="true">→</span></div>
           <div data-service-list>
             <div class="el-content-services" id="el-service-0">
               <article class="el-content-service">
@@ -492,6 +501,8 @@
           <p>Цены в таблице приведены для примера. Стоимость работ и материалов считается отдельно. Точную смету фиксируем до начала ремонта.</p>
           <div class="el-price-alt-grid">
             <div class="el-price-main">
+            <div class="el-price-scroll-hint" id="el-price-scroll-hint">Листайте таблицу вправо <span aria-hidden="true">→</span></div>
+            <div class="el-price-table-scroll" role="region" aria-label="Таблица стоимости работ" aria-describedby="el-price-scroll-hint" tabindex="0">
             <table class="el-price-alt-list" aria-labelledby="el-prices-alternative-title">
               <thead><tr><th scope="col">Наименование услуги</th><th scope="col">Ед. изм.</th><th scope="col">Стоимость</th></tr></thead>
               <tbody>
@@ -510,6 +521,7 @@
                 <tr><td colspan="3"><button type="button" class="el-content-button el-full-price-button" data-open-dialog="el-full-price">Посмотреть полный прайс-лист</button></td></tr>
               </tfoot>
             </table>
+            </div>
             </div>
             <aside class="el-price-alt-visit"><h3>Условия выезда</h3>
               <p class="el-price-visit-lead"><strong>0 ₽</strong> Выезд мастера бесплатный.</p>
@@ -1676,6 +1688,7 @@
     </script>
     <script defer src="./experiments/page-scroll.js?v=2"></script>
     <script defer src="./experiments/hero-photo-motion.js?v=16"></script>
+    <script defer src="./js/hero-menu.js"></script>
     <script defer src="./experiments/cases-carousel.js?v=four-cases"></script>
     <script defer src="./experiments/site-footer.js?v=demo-details"></script>
     <script defer src="./js/main.js?v=service-tab-counts"></script>
