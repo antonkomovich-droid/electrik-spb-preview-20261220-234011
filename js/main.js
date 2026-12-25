@@ -109,6 +109,19 @@ for (const tab of serviceTabs) {
   });
 }
 
+const priceScroll = document.querySelector('.el-price-table-scroll');
+const fullPriceButton = priceScroll?.querySelector('.el-full-price-button');
+if (fullPriceButton) {
+  const priceFooterCell = fullPriceButton.parentElement;
+  const narrowPrice = matchMedia('(width < 640px)');
+  const placePriceButton = () => {
+    if (narrowPrice.matches) priceScroll.after(fullPriceButton);
+    else priceFooterCell.append(fullPriceButton);
+  };
+  narrowPrice.addEventListener('change', placePriceButton);
+  placePriceButton();
+}
+
 function selectedServices() {
   return serviceInputs.filter(input => input.checked);
 }

@@ -6,11 +6,6 @@
   display: contents;
 }
 
-.el-services-scroll-hint,
-.el-price-scroll-hint {
-  display: none;
-}
-
 .el-price-table-scroll {
   display: contents;
 }
@@ -61,6 +56,10 @@
     display: none;
   }
 
+  .el-hero-header[data-menu-ready] .el-site-logo {
+    width: 132px;
+  }
+
   .el-hero-header[data-menu-ready] .el-hero-menu-toggle {
     grid-area: toggle;
     display: grid;
@@ -81,26 +80,40 @@
   }
 
   .el-hero-menu-toggle[aria-expanded="false"] .el-hero-menu-icon-close,
-  .el-hero-menu-toggle[aria-expanded="true"] .el-hero-menu-icon-open,
-  .el-hero-header[data-menu-ready] .el-hero-menu-toggle[aria-expanded="false"] + .el-hero-menu-panel {
+  .el-hero-menu-toggle[aria-expanded="true"] .el-hero-menu-icon-open {
     display: none;
   }
 
   .el-hero-header[data-menu-ready] .el-hero-menu-panel {
     position: absolute;
-    inset: 100% 0 auto auto;
+    inset: 100% calc(-1 * var(--play-container-gutter)) auto;
     display: grid;
     gap: 12px;
     box-sizing: border-box;
-    width: min(100%, 360px);
     max-height: calc(100dvh - var(--fixed-header-height, 68px) - 12px);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 12px 16px 16px;
-    border: 1px solid var(--color-divider);
-    border-radius: var(--play-panel-radius);
+    padding: 12px var(--play-container-gutter) 16px;
+    border-radius: 0 0 var(--play-panel-radius) var(--play-panel-radius);
     background: var(--color-raised);
     box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    pointer-events: none;
+  }
+
+  .el-hero-header[data-menu-ready] .el-hero-menu-toggle[aria-expanded="true"] + .el-hero-menu-panel {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .el-hero-header[data-menu-ready] .el-hero-menu-panel {
+      transition: opacity 180ms ease, translate 180ms ease, visibility 180ms;
+    }
   }
 
   .el-oswald #hero .el-hero-menu-panel .el-hero-nav,
@@ -142,6 +155,13 @@
 
   .el-oswald #hero .el-wf-hero-content {
     grid-template-columns: minmax(0, 1fr);
+    align-self: end;
+    translate: none;
+  }
+
+  .el-oswald main > #hero {
+    min-height: 100svh;
+    padding-block-end: max(16px, env(safe-area-inset-bottom));
   }
 
   .el-oswald #hero .el-hero-copy p {
@@ -163,7 +183,6 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    margin-block-end: 4px;
     padding-block: 4px;
     padding-inline: 4px;
     scroll-padding-inline: 4px;
@@ -172,18 +191,6 @@
   .el-oswald #services .el-content-tabs .el-content-tab {
     flex: 0 0 auto;
     white-space: nowrap;
-  }
-
-  .el-services-scroll-hint,
-  .el-price-scroll-hint {
-    color: var(--color-text-muted);
-    font-size: var(--type-meta);
-    text-align: end;
-  }
-
-  .el-services-scroll-hint {
-    display: block;
-    margin-block-end: var(--space-panel-stack);
   }
 
   .el-oswald #services .el-content-services {
@@ -234,14 +241,8 @@
     font-size: 20px;
   }
 
-  .el-price-scroll-hint {
-    display: block;
-    margin-block-end: var(--space-control);
-  }
-
   .el-price-table-scroll {
     display: block;
-    container-type: inline-size;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     border-radius: var(--play-card-radius);
@@ -252,15 +253,8 @@
     min-width: 600px;
   }
 
-  .el-price-table-scroll tfoot td {
-    padding-inline: 12px;
-    text-align: start;
-  }
-
-  #prices-alternative .el-price-table-scroll .el-full-price-button {
-    position: sticky;
-    inset-inline-start: 12px;
-    width: calc(100cqw - 24px);
+  .el-price-table-scroll tfoot:not(:has(button)) {
+    display: none;
   }
 }
 
