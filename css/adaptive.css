@@ -180,6 +180,59 @@
     line-height: 1.45;
   }
 
+  .el-oswald :is(main section, .el-content-dialog) h2 + p,
+  .el-oswald.el-playground-preview main :is(#services, #prices-alternative, #diagnostics) .el-wf-wrap > h2 + p,
+  .el-oswald :is(#contact-request, #warranty, #el-full-price) h2 + p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-visit {
+    background-color: var(--brand-accent);
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-visit :is(h3, p, strong),
+  .el-oswald #prices-alternative .el-price-alt-visit .el-price-visit-lead strong {
+    color: var(--brand-white);
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-visit h3 {
+    font-size: 20px;
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-visit p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-visit .el-price-visit-lead strong {
+    font-size: 32px;
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-visit :is(.el-price-visit-lead, .el-price-alt-terms, .el-price-alt-terms p + p) {
+    border-color: rgb(255 255 255 / 28%);
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-visit button {
+    background-color: var(--brand-white);
+    color: var(--brand-accent);
+    --color-focus: var(--brand-white);
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-visit button:is(:hover, :focus-visible) {
+    background-color: var(--brand-surface);
+    color: var(--brand-accent);
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-list tbody :is(th, td) > strong,
+  .el-oswald #el-full-price .el-full-price-table tbody :is(th, td) {
+    font-size: 16px;
+  }
+
+  .el-oswald #el-full-price .el-dialog-head h2 {
+    font-size: var(--type-section-heading);
+  }
+
   .el-oswald #hero .el-hero-tagline {
     width: clamp(186px, 36vw, 258px);
   }
@@ -325,6 +378,10 @@
 
   .el-price-table-scroll tfoot:not(:has(button)) {
     display: none;
+  }
+
+  .el-oswald #prices-alternative .el-price-main > .el-full-price-button {
+    margin-top: 20px;
   }
 }
 
