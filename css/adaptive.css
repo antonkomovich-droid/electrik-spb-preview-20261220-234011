@@ -274,8 +274,21 @@
     min-height: 0;
   }
 
-  .el-oswald main #quiz-alternative .el-quiz-alternative-copy h3 {
+  .el-oswald :is(main #quiz-alternative .el-quiz-alternative-copy h3, #el-final-request-title) {
     font-size: 22px;
+  }
+
+  .el-oswald :is(#cases-carousel, #reviews) .el-case-carousel-controls,
+  .el-oswald #reviews .el-reviews-rating {
+    display: none;
+  }
+
+  .el-oswald #reviews .el-reviews-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .el-oswald #reviews .el-reviews-carousel {
+    grid-column: 1 / -1;
   }
 
   .el-oswald .el-site-footer--editorial {
@@ -360,7 +373,7 @@
     height: 16px;
   }
 
-  .el-oswald main #quiz-alternative .el-quiz-alternative-copy h3 {
+  .el-oswald :is(main #quiz-alternative .el-quiz-alternative-copy h3, #el-final-request-title) {
     font-size: 20px;
   }
 
