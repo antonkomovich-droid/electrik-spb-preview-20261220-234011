@@ -44,10 +44,72 @@
     <script defer src="./experiments/geography-yandex.js?v=district-request"></script>
       <link rel="stylesheet" href="./experiments/faq.css">
     <link rel="stylesheet" href="./experiments/final-contact.css?v=contact-style">
-    <script defer src="./experiments/final-contact.js?v=contact-style"></script>
+    <script defer src="./experiments/final-contact.js?v=optional-attachment"></script>
     <link rel="stylesheet" href="./experiments/site-footer-oswald.css?v=footer-reveal">
     <script defer src="./experiments/site-footer-oswald.js?v=footer-reveal"></script>
     <style>
+      .el-cookie-notice:not([hidden]) {
+        position: fixed;
+        z-index: 30;
+        inset: auto 16px max(16px, env(safe-area-inset-bottom));
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 24px;
+        max-width: 660px;
+        margin-inline: auto;
+        padding: 16px 20px;
+        border: 1px solid var(--color-divider);
+        border-radius: var(--play-card-radius);
+        color: var(--color-ink);
+        background: var(--color-raised);
+        box-shadow: 0 8px 32px rgb(0 0 0 / 16%);
+        font: 400 14px/1.45 var(--type-body);
+      }
+
+      .el-cookie-notice p {
+        flex: 1 1 280px;
+        margin: 0;
+      }
+
+      .el-cookie-notice a { color: var(--brand-accent); }
+
+      .el-cookie-notice button {
+        margin-inline-start: auto;
+        padding: 8px 18px;
+        border: 0;
+        border-radius: var(--play-button-radius);
+        background: var(--brand-accent);
+        color: var(--brand-white);
+        cursor: pointer;
+      }
+
+      #diagnostics-photo .el-diagnostics-estimate-title {
+        letter-spacing: -0.02em;
+      }
+
+      #hero .el-hero-copy {
+        position: relative;
+      }
+
+      #hero .el-hero-tagline {
+        display: block;
+        width: clamp(155px, 30vw, 215px);
+        height: auto;
+        margin-block-end: 14px;
+        transform: rotate(-5deg);
+      }
+
+      @media (width >= 1250px) {
+        #hero .el-hero-tagline {
+          position: absolute;
+          inset-block-start: clamp(-26px, -1.3vw, -16px);
+          inset-inline-start: clamp(255px, 20vw, 390px);
+          width: clamp(185px, 15vw, 290px);
+          margin: 0;
+        }
+      }
+
       .el-oswald .el-service-tab-count:not([hidden]) {
         box-sizing: border-box;
         display: inline-flex;
@@ -170,7 +232,6 @@
 
       .el-oswald :is(#el-case-0, #el-case-1, #el-case-2, #el-case-3, #el-case-4) .el-content-gallery :is([data-stock-photo="case-distribution-board"], [data-stock-photo="case-panel-repair"], [data-stock-photo="case-junction-box"], [data-stock-photo="case-breaker-replacement"], [data-stock-photo="case-board-connection"]) {
         aspect-ratio: 4 / 3;
-        background-size: contain;
       }
     </style>
     <style>
@@ -187,6 +248,16 @@
       .el-team-photo--third img { object-position: center; transform-origin: 51% 24%; }
       .el-team-photo--portrait .el-team-experience { z-index: 1; }
     </style>
+      <style>
+      .el-hero-action-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 24px;
+      }
+
+    </style>
+    <link rel="stylesheet" href="./css/adaptive.css">
   </head>
   <body class="el-wf-page typography-01 el-playground-preview el-oswald">
     <main aria-label="Услуги электрика">
@@ -216,9 +287,12 @@
           </header>
           <div class="el-wf-hero-content">
             <div class="el-hero-copy">
+              <img class="el-hero-tagline" src="./assets/icons/hero-tagline.svg" width="240" height="69" alt="Ничего лишнего — только по делу">
               <h1 id="hero-title">Электрик<br>в <span class="el-hero-city">Санкт-Петербурге</span> —<br>ремонт, установка<br>и подключение</h1>
               <p>Пропал свет, выбивает автомат или сгорела розетка? Найдём причину, согласуем стоимость до начала работ и покажем, что проверили после ремонта</p>
-              <button class="el-hero-action el-primary-action" type="button" data-open-request>Обсудить вызов</button>
+              <div class="el-hero-action-row">
+                <button class="el-hero-action el-primary-action" type="button" data-open-request>Обсудить вызов</button>
+              </div>
             </div>
             <ul class="el-hero-principles" aria-label="Принципы работы">
               <li><span class="el-hero-note-dots" aria-hidden="true"><span class="el-hero-note-dot-filled"></span><span></span><span></span></span><strong>Объясним причину неполадки</strong><span>По результатам осмотра.</span></li>
@@ -455,8 +529,8 @@
           <ol class="el-content-steps" role="list">
               <li><span class="el-content-step-number" aria-hidden="true">01</span><h3>Симптом</h3><p>Выбивает автомат при включении стиральной машины и чайника.</p></li>
               <li><span class="el-content-step-number" aria-hidden="true">02</span><h3>Поиск причины</h3><p>Проверяем линию и соединения. В этом примере обнаружили перегрузку и повреждённый контакт в распределительной коробке.</p></li>
-              <li><span class="el-content-step-number" aria-hidden="true">03</span><h3>Необходимый объём работ</h3><p>Восстановление соединения и проверка линии под нагрузкой.</p></li>
-              <li><span class="el-content-step-number" aria-hidden="true">04</span><h3>Согласование сметы</h3><p>Фиксируем список работ и материалов до начала монтажа. Дополнительные работы — только после отдельного согласования. <button type="button" class="el-content-link" data-open-dialog="el-estimate" aria-haspopup="dialog">Посмотреть образец сметы</button>.</p></li>
+              <li><span class="el-content-step-number" aria-hidden="true">03</span><h3>Согласовываем необходимый объём работ</h3><p>До начала работ согласовываем их объём и материалы. Дополнительные работы обсуждаем отдельно.</p></li>
+              <li><span class="el-content-step-number" aria-hidden="true">04</span><h3>Проверяем результат</h3><p>После ремонта или монтажа проверяем работу линии под нагрузкой.</p></li>
           </ol>
         </div>
       </section>
@@ -468,8 +542,8 @@
           <ol class="el-diagnostics-sequence" role="list">
               <li><span class="el-diagnostics-number" aria-hidden="true">01</span><h3>Симптом</h3><p>Выбивает автомат при включении стиральной машины и чайника.</p></li>
               <li><span class="el-diagnostics-number" aria-hidden="true">02</span><h3>Поиск причины</h3><p>Проверяем линию и соединения. В этом примере обнаружили перегрузку и повреждённый контакт в распределительной коробке.</p></li>
-              <li><span class="el-diagnostics-number" aria-hidden="true">03</span><h3>Необходимый объём работ</h3><p>Восстановление соединения и проверка линии под нагрузкой.</p></li>
-              <li><span class="el-diagnostics-number" aria-hidden="true">04</span><h3>Согласование сметы</h3><p>Фиксируем список работ и материалов до начала монтажа. Дополнительные работы — только после отдельного согласования. <button type="button" class="el-diagnostics-sample" data-open-dialog="el-estimate" aria-haspopup="dialog">Посмотреть образец сметы</button></p></li>
+              <li><span class="el-diagnostics-number" aria-hidden="true">03</span><h3>Согласовываем необходимый объём работ</h3><p>До начала работ согласовываем их объём и материалы. Дополнительные работы обсуждаем отдельно.</p></li>
+              <li><span class="el-diagnostics-number" aria-hidden="true">04</span><h3>Проверяем результат</h3><p>После ремонта или монтажа проверяем работу линии под нагрузкой.</p></li>
           </ol>
         </div>
       </section>
@@ -480,10 +554,10 @@
           <h2 id="el-diagnostics-photo-title">Сначала разберёмся, что произошло</h2>
           <p>Не ставим диагноз по телефону и не меняем детали наугад. Сначала проверяем узел, затем согласуем смету.</p>
           <ol class="el-diagnostics-photo-grid" role="list">
-              <li><h3>Симптом</h3><p>Выбивает автомат при включении стиральной машины и чайника.</p></li>
-              <li><h3>Поиск причины</h3><p>Проверяем линию и соединения. В этом случае нашли перегрузку и повреждённый контакт в коробке.</p></li>
-              <li><h3>Необходимый объём работ</h3><p>Восстановление соединения и проверка линии под нагрузкой.</p></li>
-              <li><h3>Согласование сметы</h3><p>До монтажа фиксируем работы и материалы. Дополнительные работы согласуем отдельно. <a class="el-diagnostics-sample" href="#el-estimate" data-open-dialog="el-estimate" aria-haspopup="dialog">Посмотреть образец сметы</a></p></li>
+              <li><h3>Принимаем заявку</h3><p>Уточняем задачу, адрес и удобное время приезда мастера.</p></li>
+              <li><h3 class="el-diagnostics-estimate-title">Проводим диагностику и согласуем смету</h3><p>Находим причину неисправности, предлагаем решение и согласуем стоимость до начала работ.</p></li>
+              <li><h3>Выполняем работу</h3><p>Устраняем неисправность<br>или подключаем оборудование.</p></li>
+              <li><h3>Проверяем результат</h3><p>Вместе с вами проверяем, как работает электрика после ремонта или монтажа.</p></li>
           </ol>
         </div>
         </div>
@@ -495,8 +569,8 @@
           <ol class="el-diagnostics-cards-grid" role="list">
               <li><span class="el-diagnostics-card-number" aria-hidden="true">01</span><h3>Симптом</h3><p>Выбивает автомат при включении стиральной машины и чайника.</p></li>
               <li><span class="el-diagnostics-card-number" aria-hidden="true">02</span><h3>Поиск причины</h3><p>Проверяем линию и соединения. В этом примере обнаружили перегрузку и повреждённый контакт в распределительной коробке.</p></li>
-              <li><span class="el-diagnostics-card-number" aria-hidden="true">03</span><h3>Необходимый объём работ</h3><p>Восстановление соединения и проверка линии под нагрузкой.</p></li>
-              <li><span class="el-diagnostics-card-number" aria-hidden="true">04</span><h3>Согласование сметы</h3><p>Фиксируем список работ и материалов до начала монтажа. Дополнительные работы — только после отдельного согласования. <button type="button" class="el-diagnostics-sample" data-open-dialog="el-estimate" aria-haspopup="dialog">Посмотреть образец сметы</button></p></li>
+              <li><span class="el-diagnostics-card-number" aria-hidden="true">03</span><h3>Согласовываем необходимый объём работ</h3><p>До начала работ согласовываем их объём и материалы. Дополнительные работы обсуждаем отдельно.</p></li>
+              <li><span class="el-diagnostics-card-number" aria-hidden="true">04</span><h3>Проверяем результат</h3><p>После ремонта или монтажа проверяем работу линии под нагрузкой.</p></li>
           </ol>
         </div>
       </section>
@@ -710,7 +784,7 @@
                 <button class="el-content-button el-primary-action" type="button" data-open-dialog="el-quiz-modal" aria-haspopup="dialog">Ответить на вопросы</button>
               </div>
               <div class="el-quiz-alternative-expert">
-                <img src="./assets/stock/portrait.jpg" width="72" height="72" alt="" loading="lazy">
+                <img src="./assets/generated/quiz-expert.webp" width="72" height="72" alt="" loading="lazy">
                 <div>
                   <h3>Алексей Петрович</h3>
                   <p>Специалист по диагностике<br>и электромонтажным работам</p>
@@ -725,7 +799,7 @@
           <div class="el-team-intro">
             <div>
               <span class="el-section-label">Команда</span>
-              <h2 id="el-team-title">Кто приедет к вам на вызов</h2>
+              <h2 id="el-team-title">Электрик по делу — Занимаемся сантехникой каждый день</h2>
             </div>
           </div>
           <div class="el-team-grid">
@@ -737,7 +811,6 @@
               <div class="el-team-details">
                 <h3>Александр</h3>
                 <p>Диагностика и ремонт электрики</p>
-                <p class="el-team-qualification">III группа по электробезопасности</p>
               </div>
             </article>
             <article class="el-team-card">
@@ -748,7 +821,6 @@
               <div class="el-team-details">
                 <h3>Дмитрий</h3>
                 <p>Электромонтажные работы</p>
-                <p class="el-team-qualification">III группа по электробезопасности</p>
               </div>
             </article>
             <article class="el-team-card">
@@ -759,7 +831,6 @@
               <div class="el-team-details">
                 <h3>Сергей</h3>
                 <p>Сборка щитов и защитная автоматика</p>
-                <p class="el-team-qualification">IV группа по электробезопасности</p>
               </div>
             </article>
           </div>
@@ -771,8 +842,7 @@
             <header class="el-warranty-copy">
               <span class="el-section-label">Гарантии</span>
               <h2 id="el-warranty-title">Работа не заканчивается после ремонта</h2>
-              <p>Показываем результат выполненных работ, передаём документы и объясняем условия гарантийного обслуживания.</p>
-              <button class="el-content-button el-primary-action" type="button" data-open-dialog="el-work-act" aria-haspopup="dialog">Посмотреть образец акта</button>
+              <p>После ремонта или монтажа проверяем результат вместе с вами, передаём документы и объясняем, на какие работы действует гарантия.</p>
             </header>
             <ul class="el-warranty-details" role="list">
               <li>
@@ -789,8 +859,8 @@
               </li>
               <li>
                 <div>
-                  <h3>Гарантийное обслуживание</h3>
-                  <p>Объясняем сроки гарантии на работы, отдельные условия для оборудования и порядок обращения.</p>
+                  <h3>Гарантия на работу</h3>
+                  <p>Указываем срок и условия гарантии на выполненные работы и объясняем, куда обратиться, если неисправность повторится.</p>
                 </div>
               </li>
             </ul>
@@ -1154,15 +1224,6 @@
               <label class="el-content-field el-final-contact-task">
                 <textarea name="task" rows="4" placeholder="Опишите вашу задачу" aria-label="Опишите вашу задачу"></textarea>
               </label>
-              <div class="el-final-contact-attachment">
-                <label class="el-final-contact-upload">
-                  <input type="file" name="photo" accept="image/*" aria-label="Прикрепить фотографию">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8M3 16l4.5-4.5 4 4 3-3L21 19M19 3v6m-3-3h6"/><circle cx="8.5" cy="8.5" r="1"/></svg>
-                  <span>Прикрепить фотографию</span>
-                </label>
-                <span data-contact-file-name></span>
-                <button class="el-final-contact-remove" type="button" data-contact-remove hidden>Удалить фото</button>
-              </div>
               <button class="el-content-button el-primary-action" type="submit" disabled>Отправить заявку</button>
               <label class="el-dialog-consent">
                 <input type="checkbox" name="consent" value="yes" required>
@@ -1338,40 +1399,6 @@
           </div>
         </div>
       </div>
-    </dialog>
-    <dialog class="el-content-dialog el-dialog el-dialog-estimate" id="el-estimate" aria-labelledby="el-estimate-title">
-      <form class="el-dialog-close" method="dialog">
-        <button type="submit" aria-label="Закрыть окно" aria-describedby="el-estimate-title"></button>
-      </form>
-      <header class="el-dialog-head">
-        <h2 id="el-estimate-title">Образец сметы</h2>
-        <p>Демонстрационный пример восстановления соединения в распределительной коробке. Суммы приведены для этого случая.</p>
-      </header>
-      <table class="el-content-table el-dialog-estimate-table" aria-label="Расчёт стоимости">
-        <tr><th scope="row">Выезд</th><td>0 ₽</td></tr>
-        <tr><th scope="row">Приборный поиск в этом случае</th><td>1 000 ₽</td></tr>
-        <tr><th scope="row">Работы</th><td>1 800 ₽</td></tr>
-        <tr><th scope="row">Материалы</th><td>400 ₽</td></tr>
-        <tr class="el-content-total"><th scope="row">Итого</th><td>3 200 ₽</td></tr>
-      </table>
-      <p class="el-dialog-note">Дополнительные работы согласуются отдельно.</p>
-    </dialog>
-    <dialog class="el-content-dialog el-dialog el-dialog-estimate el-work-act" id="el-work-act" aria-labelledby="el-work-act-title">
-      <form class="el-dialog-close" method="dialog">
-        <button type="submit" aria-label="Закрыть образец акта"></button>
-      </form>
-      <header class="el-dialog-head">
-        <h2 id="el-work-act-title">Акт выполненных работ</h2>
-        <p>Демонстрационный образец</p>
-      </header>
-      <table class="el-content-table el-dialog-estimate-table" aria-label="Сведения о выполненных работах">
-        <tr><th scope="row">Заказ и дата</th><td>Номер заказа и дата приёмки</td></tr>
-        <tr><th scope="row">Выполненные работы</th><td>Восстановление соединения в распределительной коробке</td></tr>
-        <tr><th scope="row">Проверка результата</th><td>Работу линии проверили под нагрузкой</td></tr>
-        <tr><th scope="row">Итоговая стоимость</th><td>По согласованной смете</td></tr>
-        <tr><th scope="row">Условия гарантии</th><td>Срок, перечень работ, на которые распространяется гарантия, и порядок обращения</td></tr>
-        <tr><th scope="row">Приёмка</th><td>Подписи заказчика и исполнителя</td></tr>
-      </table>
     </dialog>
     <dialog class="el-content-dialog el-dialog el-dialog-case" id="el-case-0" aria-labelledby="el-case-title-0">
       <form class="el-dialog-close" method="dialog">
@@ -1630,6 +1657,23 @@
         <p data-status role="status"></p>
       </div>
     </details>
+    <aside class="el-cookie-notice" data-cookie-notice aria-label="Использование cookie" hidden>
+      <p><strong>Мы используем cookie и Яндекс Метрику.</strong><br>Продолжая пользоваться этим сайтом, вы соглашаетесь на использование cookie и обработку данных в соответствии с <a href="./personal-data-consent.html" target="_blank" rel="noopener">политикой сайта в области обработки и защиты персональных данных</a>.</p>
+      <button type="button">ОК</button>
+    </aside>
+    <script>
+      (() => {
+        const notice = document.querySelector('[data-cookie-notice]');
+        const key = 'el-cookie-notice-accepted';
+        let accepted = false;
+        try { accepted = localStorage.getItem(key) === 'yes'; } catch {}
+        notice.hidden = accepted;
+        notice.querySelector('button').addEventListener('click', () => {
+          notice.hidden = true;
+          try { localStorage.setItem(key, 'yes'); } catch {}
+        });
+      })();
+    </script>
     <script defer src="./experiments/page-scroll.js?v=2"></script>
     <script defer src="./experiments/hero-photo-motion.js?v=16"></script>
     <script defer src="./experiments/cases-carousel.js?v=four-cases"></script>

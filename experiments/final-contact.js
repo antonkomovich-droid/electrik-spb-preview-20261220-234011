@@ -50,7 +50,7 @@
 
   phone.addEventListener('input', updatePhoneValidity);
   phone.addEventListener('change', updatePhoneValidity);
-  photo.addEventListener('change', () => {
+  photo?.addEventListener('change', () => {
     const file = photo.files[0];
     if (!file) return;
 
@@ -64,7 +64,7 @@
     status.textContent = '';
   });
 
-  remove.addEventListener('click', () => {
+  remove?.addEventListener('click', () => {
     clearPhoto();
     status.textContent = 'Фотография удалена.';
     photo.focus();
@@ -90,7 +90,7 @@
 
     try {
       const data = new FormData(form);
-      if (!photo.files.length) data.delete('photo');
+      if (!photo?.files.length) data.delete('photo');
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },
@@ -100,7 +100,7 @@
       if (result?.ok !== true) throw new Error('Request was not confirmed');
 
       form.reset();
-      clearPhoto();
+      if (photo) clearPhoto();
       status.textContent = 'Заявка отправлена.';
     } catch {
       status.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.';

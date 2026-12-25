@@ -1,0 +1,72 @@
+@media (width < 1200px) {
+  .el-oswald.el-playground-preview {
+    --play-container-gutter: 32px;
+    --space-section: 96px;
+    --space-content: 28px;
+    --section-intro-gap: var(--space-content);
+    --play-service-card-gap: 16px;
+    --space-card-inset: 20px;
+    --type-hero-heading: 48px;
+    --type-section-heading: 40px;
+    --type-card: 22px;
+    --type-text: 16px;
+    --type-meta: 14px;
+    --play-action-height: 52px;
+    --play-field-min-height: 48px;
+  }
+
+  .el-oswald main #hero .el-hero-copy h1 {
+    font-size: var(--type-hero-heading);
+  }
+
+  .el-oswald main > section .el-wf-wrap h2:not(:where(dialog h2)) {
+    font-size: var(--type-section-heading);
+  }
+
+  .el-oswald.el-playground-preview :is(.el-content-service, .el-team-card) {
+    padding: var(--space-card-inset);
+  }
+
+  .el-oswald.el-playground-preview :is(.el-content-button, .el-primary-action):not(.el-hero-call):not([hidden]) {
+    min-height: var(--play-action-height);
+  }
+
+  .el-oswald.el-playground-preview .el-content-field :is(input[type="text"], input[type="tel"], textarea) {
+    min-height: var(--play-field-min-height);
+  }
+}
+
+@media (width < 960px) {
+  .el-oswald.el-playground-preview {
+    --play-container-gutter: 24px;
+    --space-section: 80px;
+    --space-content: 24px;
+    --space-card-inset: 16px;
+    --type-hero-heading: 40px;
+    --type-section-heading: 36px;
+    --type-card: 20px;
+    --play-action-height: 48px;
+  }
+}
+
+@media (width < 640px) {
+  .el-oswald.el-playground-preview {
+    --play-container-gutter: 20px;
+    --space-section: 64px;
+    --play-service-card-gap: 12px;
+    --type-hero-heading: 36px;
+    --type-section-heading: 32px;
+    --type-card: 18px;
+    --type-meta: 13px;
+  }
+}
+
+@media (width < 480px) {
+  .el-oswald.el-playground-preview {
+    --play-container-gutter: 16px;
+    --space-content: 20px;
+    --space-card-inset: 12px;
+    --type-hero-heading: 32px;
+    --type-section-heading: clamp(28px, calc(20px + 2.5vw), 32px);
+  }
+}
