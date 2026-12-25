@@ -10,6 +10,10 @@
   display: contents;
 }
 
+.el-service-category-select {
+  display: none;
+}
+
 @media (width < 1200px) {
   .el-oswald.el-playground-preview {
     --play-container-gutter: 32px;
@@ -148,7 +152,7 @@
     --space-content: 24px;
     --space-card-inset: 16px;
     --type-hero-heading: 40px;
-    --type-section-heading: 36px;
+    --type-section-heading: 32px;
     --type-card: 20px;
     --play-action-height: 48px;
   }
@@ -179,18 +183,24 @@
     display: none;
   }
 
-  .el-oswald #services .el-content-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    padding-block: 4px;
-    padding-inline: 4px;
-    scroll-padding-inline: 4px;
+  .el-oswald #services .el-service-category-select:not([hidden]) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin-block: var(--space-content) var(--space-panel-stack);
+    padding: 10px 42px 10px 14px;
+    appearance: none;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--play-button-radius);
+    color: var(--color-ink);
+    background: var(--color-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004192' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 20px no-repeat;
+    font: 500 16px/1.3 var(--type-body);
+    cursor: pointer;
   }
 
-  .el-oswald #services .el-content-tabs .el-content-tab {
-    flex: 0 0 auto;
-    white-space: nowrap;
+  .el-oswald #services .el-service-category-select:not([hidden]) + .el-content-tabs {
+    display: none;
   }
 
   .el-oswald #services .el-content-services {
@@ -212,7 +222,7 @@
     --space-section: 64px;
     --play-service-card-gap: 12px;
     --type-hero-heading: 36px;
-    --type-section-heading: 32px;
+    --type-section-heading: 28px;
     --type-card: 18px;
     --type-meta: 13px;
   }
@@ -264,7 +274,7 @@
     --space-content: 20px;
     --space-card-inset: 12px;
     --type-hero-heading: 32px;
-    --type-section-heading: clamp(28px, calc(20px + 2.5vw), 32px);
+    --type-section-heading: 26px;
   }
 
   .el-oswald #quiz-alternative .el-quiz-alternative-intro {

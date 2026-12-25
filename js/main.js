@@ -91,8 +91,15 @@ const serviceTabs = document.querySelectorAll('[data-service-group]');
 const serviceInputs = [...serviceList.querySelectorAll('input[type="checkbox"]')];
 const serviceCount = document.querySelector('[data-service-count]');
 const serviceRequestButton = document.querySelector('[data-request-services]');
+const serviceCategorySelect = document.querySelector('.el-service-category-select');
 
 for (const tab of serviceTabs) {
+  if (serviceCategorySelect) {
+    const option = new Option(tab.firstChild.textContent.trim(), tab.dataset.serviceGroup);
+    option.selected = tab.getAttribute('aria-pressed') === 'true';
+    serviceCategorySelect.add(option);
+  }
+
   const count = tab.querySelector('[data-service-tab-count]');
   if (count) {
     const panel = document.getElementById(tab.getAttribute('aria-controls'));
@@ -101,11 +108,20 @@ for (const tab of serviceTabs) {
   }
 
   tab.addEventListener('click', () => {
+    if (serviceCategorySelect) serviceCategorySelect.value = tab.dataset.serviceGroup;
     for (const candidate of serviceTabs) {
       const active = candidate === tab;
       candidate.setAttribute('aria-pressed', String(active));
       document.getElementById(candidate.getAttribute('aria-controls')).hidden = !active;
     }
+  });
+}
+
+if (serviceCategorySelect && serviceCategorySelect.options.length) {
+  serviceCategorySelect.hidden = false;
+  serviceCategorySelect.addEventListener('change', () => {
+    const tab = [...serviceTabs].find(candidate => candidate.dataset.serviceGroup === serviceCategorySelect.value);
+    tab?.click();
   });
 }
 
