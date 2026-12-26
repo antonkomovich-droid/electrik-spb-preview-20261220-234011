@@ -132,12 +132,17 @@
     justify-content: stretch;
   }
 
+  .el-oswald #hero .el-hero-menu-panel .el-hero-nav {
+    row-gap: 0;
+  }
+
   .el-oswald #hero .el-hero-menu-panel .el-hero-nav > a {
     display: flex;
     align-items: center;
     box-sizing: border-box;
     width: 100%;
-    min-height: 44px;
+    min-height: 40px;
+    padding-block: 2px;
     justify-content: center;
   }
 
@@ -163,13 +168,14 @@
     align-self: stretch;
     width: 100%;
     min-width: 0;
-    justify-content: center;
+    justify-content: flex-start;
     justify-self: stretch;
     max-width: none;
+    text-align: start;
   }
 
   .el-oswald #hero .el-hero-menu-panel .el-hero-call::after {
-    margin-inline-start: 0;
+    margin-inline-start: auto;
   }
 }
 
@@ -438,6 +444,10 @@
     padding-block: 40px;
   }
 
+  .el-oswald #warranty #el-warranty-title {
+    max-width: none;
+  }
+
   .el-oswald #diagnostics-photo .el-diagnostics-photo-stage::after,
   .el-oswald #warranty .el-warranty-panel::after {
     background: linear-gradient(180deg, rgb(9 17 29 / 83%), rgb(9 17 29 / 66%) 45%, rgb(9 17 29 / 94%));
@@ -470,12 +480,13 @@
 
   .el-oswald .el-site-footer--editorial {
     text-align: center;
-    padding-block: 40px;
+    padding-block: 40px 20px;
   }
 
   .el-oswald .el-site-footer--editorial .el-site-footer-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-content);
+    padding-bottom: 0;
   }
 
   .el-oswald .el-site-footer--editorial :is(.el-site-footer-brand, .el-site-footer-contact) {
@@ -492,6 +503,9 @@
   }
 
   .el-oswald .el-site-footer--editorial nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
     text-align: center;
     grid-row: 3;
@@ -503,6 +517,7 @@
   }
 
   .el-oswald .el-site-footer--editorial nav ul {
+    width: 100%;
     justify-items: center;
   }
 
@@ -537,6 +552,24 @@
   .el-oswald .el-site-footer--editorial .el-site-footer-credit {
     justify-self: center;
     text-align: center;
+  }
+}
+
+@media (width < 960px) {
+  .el-oswald #hero .el-hero-menu-panel .el-hero-nav,
+  .el-oswald .el-site-footer--editorial nav a {
+    font-size: var(--type-mobile-description);
+  }
+
+  .el-oswald.el-playground-preview :is(.el-content-button, .el-primary-action, .el-content-tab),
+  .el-oswald :is(#hero, #prices-alternative, #el-quiz-modal) :is(.el-content-button, .el-primary-action),
+  .el-oswald #services .el-service-category-select:not([hidden]),
+  .el-oswald #el-full-price .el-full-price-category-select:not([hidden]) {
+    font-size: var(--type-mobile-description);
+  }
+
+  .el-oswald.el-playground-preview :is(.el-content-field input, .el-content-field textarea, .el-full-price-search):not([type="checkbox"]):not([type="radio"]) {
+    font-size: var(--type-mobile-description);
   }
 }
 
