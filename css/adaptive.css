@@ -120,10 +120,10 @@
     gap: 12px;
     box-sizing: border-box;
     height: calc(100dvh - var(--fixed-header-height, 68px));
-    align-content: start;
+    grid-template-rows: minmax(min-content, 1fr) auto;
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 12px var(--play-container-gutter) 16px;
+    padding: 12px var(--play-container-gutter) max(16px, env(safe-area-inset-bottom));
     border-radius: 0;
     background: var(--color-raised);
     box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
@@ -154,6 +154,7 @@
   }
 
   .el-oswald #hero .el-hero-menu-panel .el-hero-nav {
+    align-self: center;
     row-gap: 0;
   }
 
@@ -513,6 +514,21 @@
 
   .el-oswald #reviews .el-reviews-track {
     overscroll-behavior: auto;
+  }
+
+  .el-oswald #reviews .el-review-card-head {
+    display: grid;
+    justify-content: start;
+    gap: 6px;
+  }
+
+  .el-oswald #reviews .el-review-card-head .el-review-stars {
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .el-oswald #reviews .el-review-card-head h3 {
+    margin: 0;
   }
 
   .el-oswald .el-site-footer--editorial {
