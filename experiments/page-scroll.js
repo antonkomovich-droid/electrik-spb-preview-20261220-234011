@@ -1,5 +1,6 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const nativeScroll = matchMedia('(width < 960px), (pointer: coarse)');
   let frame = 0;
   let target = window.scrollY;
   let previousTime = 0;
@@ -25,7 +26,7 @@
   }
 
   window.addEventListener('wheel', event => {
-    if (reducedMotion.matches || event.defaultPrevented || !event.cancelable ||
+    if (nativeScroll.matches || reducedMotion.matches || event.defaultPrevented || !event.cancelable ||
         event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
 
     const localScroll = event.composedPath().some(node =>
@@ -56,4 +57,5 @@
   }
   window.addEventListener('resize', stop);
   reducedMotion.addEventListener('change', stop);
+  nativeScroll.addEventListener('change', stop);
 })();

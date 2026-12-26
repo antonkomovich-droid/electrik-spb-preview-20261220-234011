@@ -18,11 +18,12 @@
   const pinnedLayout = matchMedia('(width > 850px) and (height >= 650px)');
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compactLayout = matchMedia('(width < 960px)');
   let frame = 0;
 
   function render() {
     frame = 0;
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || compactLayout.matches) return;
 
     const { top, height } = hero.getBoundingClientRect();
     const distance = Math.max(0, Math.min(-top, height));
@@ -61,18 +62,22 @@
   }
 
   function schedule() {
+    if (compactLayout.matches || reducedMotion.matches) return;
     if (!frame) frame = requestAnimationFrame(render);
   }
 
   function updatePreference() {
-    artwork.toggleAttribute('data-hero-motion', !reducedMotion.matches);
-    diagnostics?.toggleAttribute('data-diagnostics-motion', !reducedMotion.matches);
+    const enabled = !reducedMotion.matches && !compactLayout.matches;
+    artwork.toggleAttribute('data-hero-motion', enabled);
+    diagnostics?.toggleAttribute('data-diagnostics-motion', enabled);
+    if (!enabled) warranty?.style.removeProperty('--warranty-photo-shift');
     render();
   }
 
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   reducedMotion.addEventListener('change', updatePreference);
+  compactLayout.addEventListener('change', updatePreference);
   updatePreference();
 
 })();

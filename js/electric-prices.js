@@ -17,6 +17,7 @@
 
   const dialog = document.querySelector('#el-full-price');
   const categories = dialog.querySelector('[data-price-categories]');
+  const categorySelect = dialog.querySelector('[data-price-category-select]');
   const search = dialog.querySelector('[data-price-search]');
   const rows = dialog.querySelector('[data-price-rows]');
   const resultTitle = dialog.querySelector('[data-price-heading]');
@@ -35,10 +36,18 @@
       buttons.get(activeCategory).setAttribute('aria-pressed', 'false');
       activeCategory = title;
       button.setAttribute('aria-pressed', 'true');
+      if (categorySelect) categorySelect.value = title;
       render();
     });
     buttons.set(title, button);
     categories.append(button);
+    if (categorySelect) categorySelect.add(new Option(button.textContent, title));
+  }
+
+  if (categorySelect) {
+    categorySelect.value = activeCategory;
+    categorySelect.hidden = false;
+    categorySelect.addEventListener('change', () => buttons.get(categorySelect.value)?.click());
   }
 
   function normalize(text) {

@@ -10,7 +10,8 @@
   display: contents;
 }
 
-.el-service-category-select {
+.el-service-category-select,
+.el-full-price-category-select {
   display: none;
 }
 
@@ -141,6 +142,7 @@
   }
 
   .el-oswald #hero .el-hero-menu-panel .el-hero-header-contact-group {
+    grid-template-columns: minmax(0, 1fr);
     padding-block-start: 12px;
     border-top: 1px solid var(--color-divider);
   }
@@ -156,6 +158,8 @@
     min-width: 0;
     justify-content: center;
     justify-self: stretch;
+    max-width: none;
+    grid-row: 2;
   }
 
   .el-oswald #hero .el-hero-menu-panel .el-hero-call::after {
@@ -213,6 +217,31 @@
 
   .el-oswald #prices-alternative .el-price-alt-grid {
     row-gap: 32px;
+  }
+
+  .el-oswald #prices-alternative .el-full-price-button {
+    box-sizing: border-box;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 12px 12px 20px;
+    border: 0;
+    background: var(--brand-accent);
+    color: var(--brand-white);
+    font-size: 16px;
+    text-align: start;
+  }
+
+  .el-oswald #prices-alternative .el-full-price-button::after {
+    content: "";
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 5px;
+    background: var(--brand-white) url("../assets/icons/arrow-right.svg") center / 20px no-repeat;
+  }
+
+  .el-oswald #prices-alternative .el-full-price-button:hover {
+    background: var(--brand-accent-hover);
   }
 
   .el-oswald #prices-alternative .el-price-alt-visit :is(h3, p, strong),
@@ -275,7 +304,7 @@
     display: none;
   }
 
-  .el-oswald #services .el-service-category-select:not([hidden]) {
+  .el-oswald :is(#services .el-service-category-select, #el-full-price .el-full-price-category-select):not([hidden]) {
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -303,7 +332,7 @@
     min-height: 0;
   }
 
-  .el-oswald :is(main #quiz-alternative .el-quiz-alternative-copy h3, #el-final-request-title) {
+  .el-oswald #el-final-request-title {
     font-size: 22px;
   }
 
@@ -312,6 +341,10 @@
     min-height: 0;
     padding: 8px;
     gap: 8px;
+  }
+
+  .el-oswald #quiz-alternative .el-quiz-alternative-intro {
+    display: none;
   }
 
   .el-oswald #quiz-alternative :is(.el-quiz-alternative-intro, .el-quiz-alternative-panel) {
@@ -326,8 +359,12 @@
     width: 100%;
   }
 
-  .el-oswald #quiz-alternative .el-quiz-alternative-copy h3 {
+  .el-oswald main #quiz-alternative .el-quiz-alternative-copy h3 {
     margin: 0;
+    color: var(--brand-accent);
+    font: 500 var(--type-section-heading)/1.1 var(--oswald-display);
+    letter-spacing: 0;
+    text-transform: uppercase;
   }
 
   .el-oswald #quiz-alternative .el-quiz-alternative-copy > p {
@@ -342,6 +379,62 @@
     margin: 0;
   }
 
+  .el-oswald #quiz-alternative .el-quiz-alternative-panel {
+    background: var(--brand-white);
+  }
+
+  .el-oswald #el-full-price[open] {
+    box-sizing: border-box;
+    width: calc(100% - 24px);
+    height: auto;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+  }
+
+  .el-oswald.el-playground-preview #el-full-price .el-dialog-close {
+    position: static;
+    flex: none;
+    height: auto;
+  }
+
+  .el-oswald #el-full-price .el-dialog-head {
+    padding-inline-end: 0;
+  }
+
+  .el-oswald #el-full-price .el-full-price-layout {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 0;
+  }
+
+  .el-oswald #el-full-price .el-full-price-category-select:not([hidden]) {
+    margin: 0;
+  }
+
+  .el-oswald #el-full-price .el-full-price-category-select:not([hidden]) + .el-full-price-categories {
+    display: none;
+  }
+
+  .el-oswald #el-full-price .el-full-price-scroll {
+    overflow: visible;
+  }
+
+  .el-oswald #el-full-price .el-full-price-table tbody :is(th, td) {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .el-oswald .el-geography-svg {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .el-oswald .el-site-footer--editorial[data-footer-reveal] {
+    position: static;
+  }
+
   .el-oswald :is(#cases-carousel, #reviews) .el-case-carousel-controls,
   .el-oswald #reviews .el-reviews-rating {
     display: none;
@@ -353,6 +446,10 @@
 
   .el-oswald #reviews .el-reviews-carousel {
     grid-column: 1 / -1;
+  }
+
+  .el-oswald #reviews .el-reviews-track {
+    overscroll-behavior: auto;
   }
 
   .el-oswald .el-site-footer--editorial {
@@ -378,12 +475,19 @@
     display: none;
   }
 
+  .el-oswald .el-site-footer--editorial nav {
+    width: 100%;
+    text-align: center;
+  }
+
   .el-oswald .el-site-footer--editorial nav ul {
     justify-items: center;
   }
 
   .el-oswald .el-site-footer--editorial nav li > a {
     margin-inline: auto;
+    justify-self: center;
+    text-align: center;
   }
 
   .el-oswald .el-site-footer--editorial .el-site-footer-contact {
@@ -422,7 +526,7 @@
     --type-meta: 13px;
   }
 
-  .el-oswald :is(main #quiz-alternative .el-quiz-alternative-copy h3, #el-final-request-title) {
+  .el-oswald #el-final-request-title {
     font-size: 20px;
   }
 

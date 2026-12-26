@@ -257,7 +257,7 @@
       }
 
     </style>
-    <link rel="stylesheet" href="./css/adaptive.css?v=mobile-text-hierarchy">
+    <link rel="stylesheet" href="./css/adaptive.css?v=mobile-scroll-footer">
   </head>
   <body class="el-wf-page typography-01 el-playground-preview el-oswald">
     <main aria-label="Услуги электрика">
@@ -1397,6 +1397,7 @@
       </header>
       <input class="el-full-price-search" type="search" data-price-search aria-label="Поиск по работам" placeholder="Найти услугу">
       <div class="el-full-price-layout">
+        <select class="el-full-price-category-select" data-price-category-select aria-label="Категория прайс-листа" hidden></select>
         <nav class="el-full-price-categories" data-price-categories aria-label="Категории прайса"></nav>
         <div class="el-full-price-results">
           <h3 class="el-full-price-result-title" data-price-heading>Розетки и выключатели</h3>
@@ -1685,14 +1686,14 @@
         });
       })();
     </script>
-    <script defer src="./experiments/page-scroll.js?v=2"></script>
-    <script defer src="./experiments/hero-photo-motion.js?v=16"></script>
+    <script defer src="./experiments/page-scroll.js?v=native-mobile"></script>
+    <script defer src="./experiments/hero-photo-motion.js?v=mobile-scroll"></script>
     <script defer src="./js/hero-menu.js"></script>
     <script defer src="./experiments/cases-carousel.js?v=four-cases"></script>
     <script defer src="./experiments/site-footer.js?v=demo-details"></script>
     <script defer src="./js/main.js?v=mobile-categories"></script>
     <script defer src="./data/electric-prices.js?v=current-catalog"></script>
-    <script defer src="./js/electric-prices.js?v=current-catalog"></script>
+    <script defer src="./js/electric-prices.js?v=category-select"></script>
     <script defer src="./experiments/diagnostics-compact.js"></script>
     <script defer src="./experiments/typography-01-diagnostics.js?v=step-reveal"></script>
     <script defer src="./experiments/typography-01-cases-gallery.js?v=stock-photos"></script>
