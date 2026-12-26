@@ -15,7 +15,27 @@
   display: none;
 }
 
+.el-oswald {
+  --el-photo-overlay:
+    linear-gradient(180deg, rgb(9 17 29 / 24%), transparent 48%, rgb(9 17 29 / 64%) 72%, rgb(9 17 29 / 94%)),
+    radial-gradient(ellipse at 0% 0%, rgb(9 17 29 / 76%), rgb(9 17 29 / 45%) 33%, transparent 68%);
+}
+
+.el-oswald #diagnostics-photo .el-diagnostics-photo-stage::after,
+.el-oswald #warranty .el-warranty-panel::after {
+  background: var(--el-photo-overlay);
+}
+
+.el-oswald .el-hero-phone[href] {
+  color: inherit;
+  text-decoration: none;
+}
+
 @media (width < 1200px) {
+  html:has(.el-oswald .el-hero-menu-toggle[aria-expanded="true"]) {
+    overflow: hidden;
+  }
+
   .el-oswald.el-playground-preview {
     --play-container-gutter: 32px;
     --space-section: 96px;
@@ -99,11 +119,12 @@
     display: grid;
     gap: 12px;
     box-sizing: border-box;
-    max-height: calc(100dvh - var(--fixed-header-height, 68px) - 12px);
+    height: calc(100dvh - var(--fixed-header-height, 68px));
+    align-content: start;
     overflow: auto;
     overscroll-behavior: contain;
     padding: 12px var(--play-container-gutter) 16px;
-    border-radius: 0 0 var(--play-panel-radius) var(--play-panel-radius);
+    border-radius: 0;
     background: var(--color-raised);
     box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
     visibility: hidden;
@@ -189,6 +210,7 @@
     --type-section-heading: 32px;
     --type-card: 20px;
     --type-mobile-description: 14px;
+    --el-photo-overlay: linear-gradient(180deg, rgb(9 17 29 / 83%), rgb(9 17 29 / 66%) 45%, rgb(9 17 29 / 94%));
     --play-action-height: 48px;
   }
 
@@ -225,6 +247,21 @@
 
   .el-oswald #prices-alternative .el-price-alt-visit {
     background-color: var(--brand-white);
+    padding: 20px;
+  }
+
+  .el-oswald #prices-alternative .el-price-visit-lead {
+    margin: 12px 0;
+  }
+
+  .el-oswald #prices-alternative .el-price-alt-terms {
+    margin: 0 0 16px;
+    gap: 8px;
+  }
+
+  .el-oswald #team .el-team-details {
+    gap: 6px;
+    padding: 12px 0 0;
   }
 
   .el-oswald #prices-alternative .el-price-alt-grid {
@@ -317,6 +354,11 @@
 
   .el-oswald #services .el-content-service {
     min-height: 0;
+  }
+
+  .el-oswald #services .el-content-selection .el-service-request {
+    box-sizing: border-box;
+    width: 100%;
   }
 
   .el-oswald #el-final-request-title {
@@ -448,11 +490,6 @@
     max-width: none;
   }
 
-  .el-oswald #diagnostics-photo .el-diagnostics-photo-stage::after,
-  .el-oswald #warranty .el-warranty-panel::after {
-    background: linear-gradient(180deg, rgb(9 17 29 / 83%), rgb(9 17 29 / 66%) 45%, rgb(9 17 29 / 94%));
-  }
-
   .el-oswald #contact-request .el-final-contact-call {
     display: none;
   }
@@ -556,6 +593,30 @@
 }
 
 @media (width < 960px) {
+  .el-oswald :is(.el-content-dialog, #el-quiz-modal) .el-dialog-head h2 {
+    font: 500 var(--type-section-heading)/1.1 var(--oswald-display);
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .el-oswald .el-content-dialog :is(.el-dialog-head p, .el-dialog-note, .el-dialog-case-main p, .el-dialog-breakdown > p, .el-quiz-hint) {
+    font-size: var(--type-mobile-description);
+    line-height: 1.45;
+  }
+
+  .el-oswald .el-content-dialog .el-dialog-head p,
+  .el-oswald #el-full-price .el-dialog-head p {
+    margin: 6px 0 0;
+  }
+
+  .el-oswald .el-dialog-case .el-dialog-head {
+    margin-block-end: 20px;
+  }
+
+  .el-oswald .el-dialog-case :is(.el-dialog-case-main, .el-dialog-case-layout) {
+    gap: 20px;
+  }
+
   .el-oswald #hero .el-hero-menu-panel .el-hero-nav,
   .el-oswald .el-site-footer--editorial nav a {
     font-size: var(--type-mobile-description);

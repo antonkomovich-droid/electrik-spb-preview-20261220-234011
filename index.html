@@ -190,11 +190,6 @@
         }
       }
 
-      #warranty .el-warranty-panel::after {
-        background:
-          linear-gradient(180deg, rgb(9 17 29 / 24%), transparent 48%, rgb(9 17 29 / 64%) 72%, rgb(9 17 29 / 94%)),
-          radial-gradient(ellipse at 0% 0%, rgb(9 17 29 / 76%), rgb(9 17 29 / 45%) 33%, transparent 68%);
-      }
     </style>
     <style>
       .el-oswald main #quiz-alternative .el-quiz-alternative-copy h3,
@@ -257,7 +252,7 @@
       }
 
     </style>
-    <link rel="stylesheet" href="./css/adaptive.css?v=mobile-menu-footer-spacing">
+    <link rel="stylesheet" href="./css/adaptive.css?v=mobile-dialog-rhythm">
   </head>
   <body class="el-wf-page typography-01 el-playground-preview el-oswald">
     <main aria-label="Услуги электрика">
@@ -286,7 +281,7 @@
               </nav>
               <div class="el-hero-header-contact-group" id="contacts">
                 <div class="el-hero-contacts">
-                  <span class="el-hero-phone">+7 (812) 509-58-30</span>
+                  <a class="el-hero-phone" href="tel:+78125095830">+7 (812) 509-58-30</a>
                   <span class="el-hero-hours">Ежедневно с 9:00 до 21:00</span>
                 </div>
                 <a class="el-hero-call el-primary-action" href="tel:+78125095830">Позвонить</a>
@@ -1285,7 +1280,7 @@
               <div>
                 <h2 class="el-site-footer-label">Почта</h2>
                 <div class="el-site-footer-email" data-footer-email-row hidden><a data-footer-email></a></div>
-                <p class="el-site-footer-email" data-footer-email-placeholder>info@example.ru</p>
+                <p class="el-site-footer-email" data-footer-email-placeholder><a href="mailto:info@example.ru">info@example.ru</a></p>
               </div>
             </div>
             <div class="el-site-footer-legal">
