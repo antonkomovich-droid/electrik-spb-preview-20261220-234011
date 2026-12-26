@@ -17,7 +17,7 @@
 
   const footer = wordmark.closest('footer');
   const header = document.querySelector('.el-hero-header');
-  const revealLayout = matchMedia('(width > 850px) and (prefers-reduced-motion: no-preference)');
+  const revealLayout = matchMedia('(width >= 960px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
   function updateFooterReveal() {
     const availableHeight = document.documentElement.clientHeight - (header?.offsetHeight ?? 0);

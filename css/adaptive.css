@@ -142,24 +142,30 @@
   }
 
   .el-oswald #hero .el-hero-menu-panel .el-hero-header-contact-group {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
     padding-block-start: 12px;
     border-top: 1px solid var(--color-divider);
   }
 
-  .el-hero-menu-panel .el-hero-contacts {
+  .el-oswald #hero .el-hero-menu-panel .el-hero-contacts {
+    display: grid;
+    width: 100%;
     justify-items: center;
     text-align: center;
   }
 
-  .el-oswald #hero .el-hero-menu-panel .el-hero-call {
+  .el-oswald #hero .el-hero-menu-panel .el-hero-call.el-primary-action {
     box-sizing: border-box;
+    display: flex;
+    align-self: stretch;
     width: 100%;
     min-width: 0;
     justify-content: center;
     justify-self: stretch;
     max-width: none;
-    grid-row: 2;
   }
 
   .el-oswald #hero .el-hero-menu-panel .el-hero-call::after {
@@ -212,7 +218,7 @@
   }
 
   .el-oswald #prices-alternative .el-price-alt-visit {
-    background-color: var(--brand-accent);
+    background-color: var(--brand-white);
   }
 
   .el-oswald #prices-alternative .el-price-alt-grid {
@@ -244,11 +250,6 @@
     background: var(--brand-accent-hover);
   }
 
-  .el-oswald #prices-alternative .el-price-alt-visit :is(h3, p, strong),
-  .el-oswald #prices-alternative .el-price-alt-visit .el-price-visit-lead strong {
-    color: var(--brand-white);
-  }
-
   .el-oswald #prices-alternative .el-price-alt-visit h3 {
     font-size: 20px;
   }
@@ -260,26 +261,6 @@
 
   .el-oswald #prices-alternative .el-price-alt-visit .el-price-visit-lead strong {
     font-size: 32px;
-  }
-
-  .el-oswald #prices-alternative .el-price-alt-visit :is(.el-price-visit-lead, .el-price-alt-terms, .el-price-alt-terms p + p) {
-    border-color: rgb(255 255 255 / 28%);
-  }
-
-  .el-oswald #prices-alternative .el-price-alt-visit button {
-    background-color: var(--brand-white);
-    color: var(--brand-accent);
-    --color-focus: var(--brand-white);
-  }
-
-  .el-oswald #prices-alternative .el-price-alt-visit button:is(:hover, :focus-visible) {
-    background-color: var(--brand-surface);
-    color: var(--brand-accent);
-  }
-
-  .el-oswald #prices-alternative .el-price-alt-visit .el-primary-action::after {
-    background-color: var(--brand-accent);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6'/%3E%3C/svg%3E");
   }
 
   .el-oswald #prices-alternative .el-price-alt-list tbody :is(th, td) > strong,
@@ -431,6 +412,41 @@
     touch-action: pan-y pinch-zoom;
   }
 
+  .el-oswald #service-area .el-geography-map {
+    contain: paint;
+  }
+
+  .el-oswald #warranty .el-warranty-panel::before {
+    inset-block: 0;
+    transform: none;
+  }
+
+  .el-oswald #diagnostics-photo .el-diagnostics-photo-stage > .el-wf-wrap {
+    height: auto;
+    min-height: 120svh;
+    padding-block: 40px;
+  }
+
+  .el-oswald #diagnostics-photo .el-diagnostics-photo-stage h2 + p {
+    margin-block-end: 72px;
+  }
+
+  .el-oswald #warranty .el-warranty-panel {
+    box-sizing: border-box;
+    min-height: 110svh;
+    gap: 72px;
+    padding-block: 40px;
+  }
+
+  .el-oswald #diagnostics-photo .el-diagnostics-photo-stage::after,
+  .el-oswald #warranty .el-warranty-panel::after {
+    background: linear-gradient(180deg, rgb(9 17 29 / 83%), rgb(9 17 29 / 66%) 45%, rgb(9 17 29 / 94%));
+  }
+
+  .el-oswald #contact-request .el-final-contact-call {
+    display: none;
+  }
+
   .el-oswald .el-site-footer--editorial[data-footer-reveal] {
     position: static;
   }
@@ -478,6 +494,12 @@
   .el-oswald .el-site-footer--editorial nav {
     width: 100%;
     text-align: center;
+    grid-row: 3;
+  }
+
+  .el-oswald .el-site-footer--editorial nav .el-site-footer-label {
+    width: 100%;
+    text-align: center;
   }
 
   .el-oswald .el-site-footer--editorial nav ul {
@@ -491,10 +513,11 @@
   }
 
   .el-oswald .el-site-footer--editorial .el-site-footer-contact {
-    padding-inline: 0;
+    display: contents;
   }
 
   .el-oswald .el-site-footer--editorial .el-site-footer-direct {
+    grid-row: 2;
     padding-inline-end: 0;
   }
 
@@ -507,6 +530,8 @@
 
   .el-oswald .el-site-footer--editorial .el-site-footer-legal {
     grid-template-columns: minmax(0, 1fr);
+    grid-row: 4;
+    padding-top: 0;
   }
 
   .el-oswald .el-site-footer--editorial .el-site-footer-credit {
